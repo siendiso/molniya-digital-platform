@@ -228,7 +228,7 @@ body{background:#F7F5F0;color:#20243A}
 .ticker-track{
   display:flex;
   width:max-content;
-  animation:molniyaTicker 34s linear infinite;
+  animation:molniyaTicker 24s linear infinite; animation-play-state:running;
   will-change:transform;
 }
 .ticker-group{
@@ -250,11 +250,7 @@ body{background:#F7F5F0;color:#20243A}
   font-style:normal;
   font-size:clamp(15px,1.8vw,22px);
 }
-.ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes molniyaTicker{
   from{transform:translateX(0)}
   to{transform:translateX(-50%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .ticker-track{animation:none}
 }
