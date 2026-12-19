@@ -14,7 +14,7 @@ const seasons = [
 
 function App() {
   const path = window.location.pathname.split('/').filter(Boolean).join('/');
-  if (path === '/sport') return <SportPage />;
+  if (path === 'sport') return <SportPage />;
   return <HomePage />;
 }
 
