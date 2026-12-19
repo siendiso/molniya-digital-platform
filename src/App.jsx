@@ -17,6 +17,7 @@ function App() {
   const path = window.location.pathname.split('/').filter(Boolean).join('/');
   if (path === 'sport') return <SportPage />;
   if (path === 'media') return <MediaPage />;
+  if (path === 'partners') return <PartnersPage />;
   return <HomePage />;
 }
 
@@ -58,6 +59,56 @@ function MediaPage() {
   </main>;
 }
 
+
+function PartnersPage() {
+  return <main className="partners-page">
+    <header className="header">
+      <a className="brand" href="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
+      <nav className="nav"><a href="/">ГЛАВНАЯ</a><a href="/sport">SPORT</a><a href="/media">MEDIA</a><a href="#formats">ФОРМАТЫ</a><a href="#contact">КОНТАКТЫ</a></nav>
+      <a className="header-cta" href="mailto:info@molniya26.ru?subject=Партнёрство%20с%20Молнией">ОБСУДИТЬ ПРОЕКТ <ArrowUpRight size={15}/></a>
+    </header>
+    <section className="partners-hero">
+      <a className="partners-back" href="/"><ArrowLeft size={16}/> НА ГЛАВНУЮ</a>
+      <div className="partners-kicker">МОЛНИЯ / PARTNERS / СОТРУДНИЧЕСТВО</div>
+      <div className="partners-hero-grid">
+        <div><span className="partners-eyebrow">КОГДА ИДЕИ ВСТРЕЧАЮТСЯ С ДВИЖЕНИЕМ</span><h1>СОЗДАЁМ<br/><em>ВОЗМОЖНОСТИ</em><br/>ВМЕСТЕ.</h1><p>Объединяем спорт, медиа и городские инициативы. Открыты к партнёрствам, которые помогают хорошим идеям становиться реальными событиями.</p><a className="partners-primary" href="mailto:info@molniya26.ru?subject=Партнёрство%20с%20Молнией">СТАТЬ ПАРТНЁРОМ <ArrowUpRight size={17}/></a></div>
+        <div className="partners-visual"><div className="partners-orbit orbit-one"></div><div className="partners-orbit orbit-two"></div><div className="partners-bolt"><Zap size={116} fill="currentColor"/></div><span>PEOPLE · SPORT · MEDIA · CITY</span><small>ЖЕЛЕЗНОГОРСК / С 2015 ГОДА</small></div>
+      </div>
+      <div className="partners-hero-foot"><span>АНО ФСО «МОЛНИЯ»</span><span>ЖЕЛЕЗНОГОРСК · КРАСНОЯРСКИЙ КРАЙ</span><span>ИДЕИ → ДЕЙСТВИЯ</span></div>
+    </section>
+    <section className="partners-about">
+      <div className="partners-section-label">01 / КТО МЫ</div>
+      <div className="partners-about-grid"><h2>НЕ ПРОСТО<br/>СОБЫТИЯ.<br/><em>СООБЩЕСТВО.</em></h2><div><p className="partners-lead">«Молния» — автономная некоммерческая организация, которая развивает любительский спорт, создаёт спортивные события, рассказывает о жизни города и объединяет людей вокруг общих инициатив.</p><p>Мы работаем на пересечении спорта, медиа и общественной деятельности. В центре каждого проекта — участники, их истории и возможность сделать городскую жизнь активнее.</p><a className="partners-text-link" href="https://molniya26.ru/nko" target="_blank" rel="noreferrer">ОБ ОРГАНИЗАЦИИ И ДОКУМЕНТАХ <ArrowUpRight size={16}/></a></div></div>
+    </section>
+    <section className="partners-formats" id="formats">
+      <div className="partners-section-head"><div><span>02 / НАПРАВЛЕНИЯ</span><h2>ГДЕ МОЖЕМ<br/><em>СОЕДИНИТЬСЯ.</em></h2></div><p>Не предлагаем готовый шаблон. Обсуждаем задачу и вместе подбираем формат, который будет полезен проекту и его участникам.</p></div>
+      <div className="partners-cards">
+        <article className="partners-card card-sport"><span>01 / СПОРТ</span><Trophy size={29}/><h3>ПОДДЕРЖАТЬ<br/>СТАРТ.</h3><p>Партнёрство спортивных событий: поддержка организации, инфраструктуры, участников и отдельных активностей.</p></article>
+        <article className="partners-card card-project"><span>02 / ПРОЕКТЫ</span><Zap size={29}/><h3>СОЗДАТЬ<br/>ВМЕСТЕ.</h3><p>Совместные городские и социальные инициативы, специальные события и новые форматы взаимодействия.</p></article>
+        <article className="partners-card card-media"><span>03 / МЕДИА</span><BookOpen size={29}/><h3>РАССКАЗАТЬ<br/>ИСТОРИЮ.</h3><p>Информационное партнёрство, материалы о проектах, интервью, репортажи и освещение событий.</p></article>
+        <article className="partners-card card-community"><span>04 / СООБЩЕСТВО</span><Users size={29}/><h3>ВКЛЮЧИТЬ<br/>ЛЮДЕЙ.</h3><p>Волонтёрские и общественные инициативы, в которых важны участие, поддержка и общая цель.</p></article>
+      </div>
+    </section>
+    <section className="partners-principles">
+      <div><span>03 / ПРИНЦИП ПАРТНЁРСТВА</span><h2>НЕ ПРОСТО<br/><em>ЛОГОТИП РЯДОМ.</em></h2></div>
+      <div className="partners-principle-list">
+        <article><b>01</b><div><strong>Общая идея</strong><p>Начинаем с задачи и ценности проекта, а не с универсального пакета размещения.</p></div></article>
+        <article><b>02</b><div><strong>Понятная роль</strong><p>Заранее определяем, какую поддержку оказывает каждая сторона и за что отвечает.</p></div></article>
+        <article><b>03</b><div><strong>Реальный результат</strong><p>Согласуем формат, сроки и критерии проекта до старта. Не обещаем неподтверждённые охваты или показатели.</p></div></article>
+      </div>
+    </section>
+    <section className="partners-process">
+      <span>04 / С ЧЕГО НАЧАТЬ</span><h2>ЧЕТЫРЕ ШАГА<br/><em>К ОБЩЕМУ ДЕЛУ.</em></h2>
+      <div className="partners-steps"><div><b>01</b><strong>ЗНАКОМИМСЯ</strong><p>Вы рассказываете о себе, своей идее и задаче.</p></div><div><b>02</b><strong>ОБСУЖДАЕМ</strong><p>Находим точки соприкосновения и подходящий формат.</p></div><div><b>03</b><strong>СОГЛАСУЕМ</strong><p>Фиксируем роли, сроки и необходимые ресурсы.</p></div><div><b>04</b><strong>ДЕЙСТВУЕМ</strong><p>Запускаем совместную работу и остаёмся на связи.</p></div></div>
+    </section>
+    <section className="partners-contact" id="contact">
+      <div><span>05 / ОБСУДИМ ИДЕЮ</span><h2>ЕСТЬ ИДЕЯ?<br/><em>ДАВАЙТЕ ВСТРЕТИМСЯ.</em></h2><p>Напишите или позвоните. Расскажите, что хотите создать — обсудим, как «Молния» может стать частью проекта.</p></div>
+      <div className="partners-contact-details"><a href="tel:+79131779379">+7 913 177-93-79 <ArrowUpRight size={16}/></a><a href="mailto:info@molniya26.ru?subject=Партнёрство%20с%20Молнией">info@molniya26.ru <ArrowUpRight size={16}/></a><a href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">МОЛНИЯ ВО ВКонтакте <ArrowUpRight size={16}/></a><a className="partners-mail-button" href="mailto:info@molniya26.ru?subject=Партнёрство%20с%20Молнией">НАПИСАТЬ О ПАРТНЁРСТВЕ <ArrowUpRight size={17}/></a></div>
+    </section>
+    <footer className="footer"><a className="brand" href="/"><span className="brand-mark"><Zap size={17} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК · КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">VK</a><a href="mailto:info@molniya26.ru">EMAIL</a></div><small>© МОЛНИЯ · PARTNERS</small></footer>
+  </main>;
+}
+
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
@@ -65,7 +116,7 @@ function HomePage() {
       <header className="header">
         <a className="brand" href="/" aria-label="Молния — главная"><span className="brand-mark"><Zap size={19} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-          <a href="/sport" onClick={() => setMenuOpen(false)}>SPORT</a><a href="/media" onClick={() => setMenuOpen(false)}>MEDIA</a><a href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer">COFFEE ↗</a><a href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">COMMUNITY ↗</a><a href="#partners-content" onClick={() => setMenuOpen(false)}>PARTNERS</a>
+          <a href="/sport" onClick={() => setMenuOpen(false)}>SPORT</a><a href="/media" onClick={() => setMenuOpen(false)}>MEDIA</a><a href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer">COFFEE ↗</a><a href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">COMMUNITY ↗</a><a href="/partners" onClick={() => setMenuOpen(false)}>PARTNERS</a>
         </nav>
         <a className="header-cta" href="/sport#calendar">БЛИЖАЙШИЕ СТАРТЫ <ArrowUpRight size={15} /></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X /> : <Menu />}</button>
@@ -81,7 +132,7 @@ function HomePage() {
       <section className="sport section" id="sport"><div className="section-kicker"><span>02 — SPORT</span><span>ВЫХОДИ НА СТАРТ</span></div><div className="sport-panel"><img src="https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=1800&q=85" alt="Спортсмены бегут по трассе" /><div className="sport-overlay" /><div className="sport-content"><span className="tag">ТВОЙ СЛЕДУЮЩИЙ ШАГ</span><h2>СПОРТ —<br /><em>ЧАСТЬ ИСТОРИИ.</em></h2><p>Календарь событий, информация об участии, история стартов и спортивные результаты — в одном месте.</p><a className="lime-button" href="/sport">ОТКРЫТЬ SPORT <ArrowUpRight size={17} /></a></div><span className="sport-number">01</span></div><div className="feature-row"><div><strong>СТАРТЫ</strong><span>События для разных уровней подготовки</span></div><div><strong>РЕЗУЛЬТАТЫ</strong><span>Протоколы и история выступлений</span></div><div><strong>СООБЩЕСТВО</strong><span>Люди, которые бегут рядом</span></div></div></section>
       <section className="departments section"><div className="section-kicker"><span>03 — НАШ МИР</span><span>БОЛЬШЕ, ЧЕМ ФИНИШ</span></div><div className="department-grid"><a className="department media-card" href="/media"><span className="department-index">01 / STORIES</span><div><h3>MEDIA<span>↗</span></h3><p>Истории, эмоции и моменты, которые хочется сохранить.</p></div></a><a className="department coffee-card" href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer"><span className="department-index">02 / COFFEE</span><div><h3>COFFEE<span>↗</span></h3><p>Место встретиться, выдохнуть и зарядиться энергией.</p></div></a><a className="department community-card" href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer"><span className="department-index">03 / PEOPLE</span><div><h3>COMMUNITY<span>↗</span></h3><p>Волонтёры и люди, благодаря которым всё возможно.</p></div></a><a className="department partners-card" href="#partners-content"><span className="department-index">04 / TOGETHER</span><div><h3>PARTNERS<span>↗</span></h3><p>Объединяем усилия и создаём проекты вместе.</p></div></a></div></section>
       <section className="content-section section" id="media-content"><div className="section-kicker"><span>04 — MEDIA</span><span>СПОРТИВНЫЙ ОНЛАЙН-ЖУРНАЛ</span></div><div className="content-intro"><div><span className="tag">ЧИТАЕТ ВЕСЬ ГОРОД</span><h2>ИСТОРИИ,<br/><em>КОТОРЫЕ ДВИЖУТ.</em></h2></div><p>Журнал «Молния» рассказывает о спортивной жизни Железногорска, Красноярска и ближайших городов: анонсы, репортажи, фотографии, видеоотчёты и истории участников.</p></div><div className="media-topics"><article><span>01 / ДАЙДЖЕСТ</span><h3>Спортивные новости</h3><p>Анонсы предстоящих событий и отчёты о прошедших соревнованиях.</p></article><article><span>02 / ЛЮДИ</span><h3>Истории участников</h3><p>Личный опыт, впечатления, достижения спортсменов и разговоры с интересными людьми.</p></article><article><span>03 / РЕПОРТАЖИ</span><h3>Фото и видео</h3><p>Материалы с места событий, фотоподборки, видео и специальные проекты.</p></article><article><span>04 / ИСТОРИЯ</span><h3>Журнал с 2015 года</h3><p>Первая публикация в сообществе вышла 25 мая 2015 года. История проекта и архив материалов будут собраны здесь.</p></article></div><a className="text-link" href="/media">ОТКРЫТЬ ОТДЕЛЬНУЮ СТРАНИЦУ MEDIA <ArrowUpRight size={17}/></a></section>
-      <section className="content-section section" id="partners-content"><div className="section-kicker"><span>05 — PARTNERS</span><span>АНО ФСО «МОЛНИЯ»</span></div><div className="content-intro"><div><span className="tag">СПОРТ. ЛЮДИ. ГОРОД.</span><h2>ОБЪЕДИНЯЕМ<br/><em>ВОКРУГ ДВИЖЕНИЯ.</em></h2></div><p>«Молния» — автономная некоммерческая организация, которая развивает любительский спорт, создаёт спортивные события, освещает жизнь города и привлекает людей к совместным инициативам.</p></div><div className="partner-facts"><div><strong>МИССИЯ</strong><p>Объединять людей, которым близки здоровый образ жизни, совместное развитие, общение и самореализация.</p></div><div><strong>НАПРАВЛЕНИЯ</strong><p>Спортивные мероприятия, медийные проекты, волонтёрство и общественные инициативы.</p></div><div><strong>ГЕОГРАФИЯ</strong><p>Железногорск и ближайшие территории Красноярского края.</p></div><div><strong>ИСТОРИЯ</strong><p>Деятельность началась в 2015 году. Официальная регистрация организации состоялась 26 февраля 2018 года.</p></div></div><div className="partner-contact"><div><span className="tag">СОТРУДНИЧЕСТВО</span><h3>СОЗДАДИМ<br/>ЧТО-ТО <em>ВМЕСТЕ.</em></h3><p>Партнёрство в спортивных событиях, совместных проектах и поддержке городских инициатив.</p></div><div><a href="tel:+79131779379">+7 913 177-93-79</a><a href="mailto:info@molniya26.ru">info@molniya26.ru</a><a className="text-link" href="https://molniya26.ru/nko" target="_blank" rel="noreferrer">ОРГАНИЗАЦИЯ И ДОКУМЕНТЫ <ArrowUpRight size={17}/></a></div></div></section>
+      <section className="content-section section" id="partners-content"><div className="section-kicker"><span>05 — PARTNERS</span><span>АНО ФСО «МОЛНИЯ»</span></div><div className="content-intro"><div><span className="tag">СПОРТ. ЛЮДИ. ГОРОД.</span><h2>ОБЪЕДИНЯЕМ<br/><em>ВОКРУГ ДВИЖЕНИЯ.</em></h2></div><p>«Молния» — автономная некоммерческая организация, которая развивает любительский спорт, создаёт спортивные события, освещает жизнь города и привлекает людей к совместным инициативам.</p></div><div className="partner-facts"><div><strong>МИССИЯ</strong><p>Объединять людей, которым близки здоровый образ жизни, совместное развитие, общение и самореализация.</p></div><div><strong>НАПРАВЛЕНИЯ</strong><p>Спортивные мероприятия, медийные проекты, волонтёрство и общественные инициативы.</p></div><div><strong>ГЕОГРАФИЯ</strong><p>Железногорск и ближайшие территории Красноярского края.</p></div><div><strong>ИСТОРИЯ</strong><p>Деятельность началась в 2015 году. Официальная регистрация организации состоялась 26 февраля 2018 года.</p></div></div><div className="partner-contact"><div><span className="tag">СОТРУДНИЧЕСТВО</span><h3>СОЗДАДИМ<br/>ЧТО-ТО <em>ВМЕСТЕ.</em></h3><p>Партнёрство в спортивных событиях, совместных проектах и поддержке городских инициатив.</p></div><div><a href="tel:+79131779379">+7 913 177-93-79</a><a href="mailto:info@molniya26.ru">info@molniya26.ru</a><a className="text-link" href="https://molniya26.ru/nko" target="_blank" rel="noreferrer">ОРГАНИЗАЦИЯ И ДОКУМЕНТЫ <ArrowUpRight size={17}/></a><a className="text-link" href="/partners">ПРЕЗЕНТАЦИЯ ДЛЯ ПАРТНЁРОВ <ArrowUpRight size={17}/></a></div></div></section>
       <section className="closing"><div className="closing-mark"><Zap size={34} fill="currentColor" /></div><p>МОЛНИЯ — ЭТО<br />ЛЮДИ И <em>ИДЕИ.</em></p><a href="/sport" className="lime-button">В SPORT <ArrowUpRight size={17} /></a></section><footer className="footer"><a className="brand" href="/"><span className="brand-mark"><Zap size={17} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК, КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" aria-label="ВКонтакте"><span>VK</span></a><a href="https://molniya26.ru/" aria-label="Старый официальный сайт"><ArrowUpRight size={17}/></a></div><small>© МОЛНИЯ · DIGITAL PLATFORM</small></footer>
     </main>
   );
