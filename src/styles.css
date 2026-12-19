@@ -448,3 +448,75 @@ body{background:#F7F5F0;color:#20243A}
   .partners-visual>span{left:14px;max-width:58%;font-size:7px;letter-spacing:.07em}
   .partners-visual>small{right:14px;max-width:32%;font-size:7px;letter-spacing:.06em}
 }
+
+
+/* PEOPLE — community and the people behind Molniya */
+.people-page{min-height:100vh;background:#F7F5F0;color:#20243A}
+.people-page .header{background:#F7F5F0}
+.people-hero{background:#20243A;color:#fff;padding:30px 6vw 25px;overflow:hidden}
+.people-back{display:inline-flex;align-items:center;gap:9px;color:#F2C94C;font-size:10px;letter-spacing:.13em;margin-bottom:45px}
+.people-kicker,.people-section-head>div>span,.people-team-grid article>span,.people-manifesto>span,.people-roles>span,.people-join>span{font-size:10px;letter-spacing:.16em;color:#AEB4CB}
+.people-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:35px 0 48px}
+.people-eyebrow{font-size:10px;letter-spacing:.14em;color:#F2C94C}
+.people-hero h1{font:700 clamp(62px,9vw,116px)/.87 Oswald,Impact,sans-serif;letter-spacing:-.045em;margin:24px 0}
+.people-hero h1 em,.people-manifesto h2 em,.people-section-head h2 em,.people-join h2 em{font-style:normal;color:#F2C94C}
+.people-hero-grid>div:first-child>p{max-width:470px;color:#D8DCE9;font-size:15px;line-height:1.8;margin:25px 0 28px}
+.people-primary,.people-secondary{display:inline-flex;align-items:center;gap:13px;padding:16px 20px;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.1em}
+.people-primary{background:#F2C94C;color:#20243A}.people-primary:hover{background:#7956D8;color:#fff}
+.people-secondary{border:1px solid #BFC3D2;color:#fff}.people-secondary:hover{border-color:#F2C94C;color:#F2C94C}
+.people-hero-image{height:clamp(320px,40vw,510px);position:relative;overflow:hidden}
+.people-hero-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.72)}
+.people-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,36,58,.65),transparent 55%)}
+.people-hero-image span{position:absolute;z-index:1;bottom:22px;left:22px;font-size:9px;letter-spacing:.14em;color:#fff}
+.people-hero-foot{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #50566d;padding-top:18px;font-size:9px;letter-spacing:.12em;color:#BFC3D2}
+.people-manifesto{padding:90px 8vw;background:#ECEAF4}
+.people-manifesto>span,.people-section-head>div>span{color:#7956D8}
+.people-manifesto h2,.people-section-head h2,.people-join h2{font:700 clamp(46px,7vw,86px)/.94 Oswald,Impact,sans-serif;color:#20243A;letter-spacing:-.03em;margin:22px 0}
+.people-manifesto h2 em,.people-section-head h2 em{color:#7956D8}
+.people-manifesto p{max-width:680px;margin:0 0 0 auto;color:#555D78;font-size:16px;line-height:1.85}
+.people-team,.people-roles{padding:90px 8vw;background:#F7F5F0}
+.people-section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
+.people-section-head>p{max-width:360px;color:#777D91;font-size:14px;line-height:1.75;margin:0}
+.people-team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.people-team-grid article{min-height:330px;padding:22px;background:#ECEAF4;display:flex;flex-direction:column;align-items:flex-start}
+.people-team-grid article>span{font-size:9px;color:#7956D8}
+.people-avatar{width:78px;height:78px;margin:32px 0 20px;border-radius:50%;display:grid;place-items:center;background:#20243A;color:#F2C94C}
+.people-avatar.avatar-blue{background:#3975D7;color:#fff}
+.people-avatar.avatar-yellow{background:#F2C94C;color:#20243A}
+.people-avatar.avatar-purple{background:#7956D8;color:#fff}
+.people-team-grid h3{font:700 29px/.98 Oswald,sans-serif;color:#20243A;margin:0 0 13px}
+.people-team-grid p{font-size:12px;line-height:1.7;color:#555D78;margin:0}
+.people-team-note{max-width:760px;margin:22px 0 12px;color:#777D91;font-size:11px;line-height:1.7}
+.people-text-link{display:inline-flex;align-items:center;gap:10px;color:#3975D7;font-size:10px;font-weight:800;letter-spacing:.1em}
+.people-roles{background:#ECEAF4}
+.people-role-list{border-top:1px solid #D9D7E2}
+.people-role-list article{display:grid;grid-template-columns:55px 1fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid #D9D7E2}
+.people-role-list article>b{font:700 24px Oswald;color:#7956D8}
+.people-role-list h3{font:700 22px Oswald;color:#20243A;margin:0 0 7px}
+.people-role-list p{max-width:600px;color:#555D78;font-size:13px;line-height:1.7;margin:0}
+.people-role-list article>a{display:flex;align-items:center;gap:9px;color:#3975D7;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.people-join{padding:90px 8vw;background:#20243A;color:#fff}
+.people-join>span{color:#F2C94C}
+.people-join h2{color:#fff;margin:22px 0}
+.people-join h2 em{color:#F2C94C}
+.people-join>p{max-width:510px;color:#D8DCE9;font-size:15px;line-height:1.8;margin:0 0 25px}
+.people-join>div{display:flex;flex-wrap:wrap;gap:12px}
+.people-page .footer{background:#F7F5F0}
+@media(max-width:850px){.people-team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .people-hero{padding:25px 6vw}.people-back{margin-bottom:35px}
+ .people-hero-grid{grid-template-columns:1fr;gap:28px;padding:25px 0 35px}
+ .people-hero h1{font-size:clamp(60px,16vw,96px)}
+ .people-hero-image{height:330px}
+ .people-hero-foot{flex-wrap:wrap;font-size:8px}.people-hero-foot span:last-child{flex-basis:100%}
+ .people-manifesto,.people-team,.people-roles,.people-join{padding:68px 6vw}
+ .people-manifesto p{margin:24px 0 0;font-size:14px}
+ .people-section-head{align-items:flex-start;flex-direction:column;gap:10px}
+ .people-role-list article{grid-template-columns:35px 1fr;gap:12px}
+ .people-role-list article>a{grid-column:2}
+ .people-page .nav{display:flex;position:static;flex-direction:row;gap:12px;padding:0;border:0;background:#F7F5F0;overflow-x:auto;max-width:48vw}
+ .people-page .nav a{font-size:8px;white-space:nowrap}
+ .people-page .header{padding:0 4%;gap:10px}
+ .people-page .header-cta{display:none}
+}
+@media(max-width:420px){.people-team-grid{grid-template-columns:1fr}.people-team-grid article{min-height:260px}.people-avatar{margin:24px 0 16px}.people-join>div{flex-direction:column;align-items:flex-start}}
