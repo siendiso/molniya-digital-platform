@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Trophy, Users, Zap } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, CalendarDays, Menu, Trophy, Users, X, Zap } from 'lucide-react';
 
 const seasons = [
   {year:'2026', events:[['12 апреля','Пробег «День космонавтики»','Ежегодный легкоатлетический пробег'],['4 июля','Ночной забег «Сумеречные огни»','Ночной забег в Железногорске'],['8 ноября','Полумарафон имени М. Ф. Решетнёва','Дистанции 3, 10 и 21,1 км']]},
