@@ -130,3 +130,86 @@ body{background:#f6f5f2;color:#18234b}
  .nav{background:#f6f5f2}
  .sport-page .nav{background:#f6f5f2}
 }
+
+
+/* MOLNIYA — refined brand palette */
+:root{
+  --lime:#F2C94C;
+  --muted:#777D91;
+  --line:#E0DFE7;
+  --brand-blue:#3975D7;
+  --brand-violet:#7956D8;
+  --brand-yellow:#F2C94C;
+  color:#20243A;
+  background:#F7F5F0;
+}
+body{background:#F7F5F0;color:#20243A}
+.header,.hero,.section,.content-section,.footer,.sport-page{background:#F7F5F0;color:#20243A}
+.header{border-color:#E0DFE7}
+.brand{color:#20243A}
+.brand-mark{background:#20243A;color:#F2C94C;border-radius:10px}
+.brand-dot{color:#7956D8}
+.nav a{color:#555D78}
+.nav a:hover,.text-link:hover{color:#7956D8}
+.header-cta{border-color:#3975D7;color:#20243A}
+.header-cta svg,.text-link svg{color:#7956D8}
+.menu-toggle{color:#20243A}
+.hero-topline,.vertical-note,.footer>span,.footer small{color:#777D91}
+.live i{background:#7956D8;box-shadow:0 0 9px rgba(121,86,216,.35)}
+.eyebrow,.section-kicker,.media-topics article>span,.partner-facts strong{color:#7956D8}
+.hero h1,.intro h2,.sport-content h2,.content-intro h2,.media-topics h3,.partner-contact h3{color:#20243A}
+.hero h1 span,.intro h2 em,.sport-content h2 em,.content-intro h2 em,.partner-contact h3 em{color:#7956D8}
+.hero h1 b{color:#F2C94C}
+.hero-image,.sport-panel{background:#20243A}
+.hero-image img,.sport-panel>img{filter:saturate(.78) contrast(1.02)}
+.image-shade{background:linear-gradient(90deg,rgba(32,36,58,.28),transparent 65%),linear-gradient(0deg,rgba(32,36,58,.48),transparent 35%)}
+.hero-sticker,.tag{background:#F2C94C;color:#20243A}
+.hero-sticker{border-radius:18px}
+.hero-bottom p,.intro-copy p,.content-intro p,.media-topics p,.partner-facts p{color:#555D78}
+.round-link{border-color:#3975D7;color:#7956D8}
+.ticker{background:#20243A;color:#F2C94C}
+.section-kicker{border-color:#E0DFE7}
+.section-kicker span:last-child{color:#777D91}
+.sport-overlay{background:linear-gradient(90deg,rgba(32,36,58,.82),rgba(32,36,58,.12) 85%)}
+.lime-button{background:#3975D7;color:#fff}
+.lime-button svg{color:#F2C94C}
+.lime-button:hover{background:#7956D8;color:#fff}
+.feature-row,.feature-row div,.media-topics article,.partner-facts>div{border-color:#E0DFE7}
+.feature-row strong{color:#20243A}
+.feature-row span{color:#777D91}
+.department:before{background:linear-gradient(0deg,rgba(32,36,58,.88),rgba(32,36,58,.12))}
+.department-index,.department h3 span{color:#F2C94C}
+.department:hover h3{color:#F2C94C}
+.partner-contact{background:#ECEAF4;color:#20243A}
+.partner-contact a{color:#20243A}
+.closing{background:#3975D7;color:#fff}
+.closing-mark,.closing em{color:#F2C94C}
+.closing .lime-button{background:#F2C94C;color:#20243A}
+.closing .lime-button svg{color:#7956D8}
+.socials a{color:#7956D8}
+.socials a:hover{color:#3975D7}
+
+/* SPORT: softer navy surfaces, warm paper background */
+.sport-hero-page,.sport-page-contact{background:#20243A;color:#fff}
+.back-link,.sport-hero-page h1 em,.sport-page-contact h2 em{color:#F2C94C}
+.sport-page-kicker,.sport-page-heading>span{color:#AEB4CB}
+.sport-hero-page>p{color:#E0E3EF}
+.sport-page-photo:after{background:linear-gradient(0deg,rgba(32,36,58,.62),transparent 55%)}
+.sport-page-facts{background:#F2C94C;color:#20243A}
+.sport-page-section{background:#F7F5F0;color:#20243A}
+.sport-page-heading h2{color:#20243A}
+.sport-page-heading h2 em,.season-accordion summary b,.archive-label,.halfmarathon-panel em{color:#7956D8}
+.sport-page-heading p{color:#555D78}
+.next-start-card,.halfmarathon-panel{background:#ECEAF4;color:#20243A}
+.next-start-card h3,.halfmarathon-panel h3{color:#20243A}
+.next-start-card p,.halfmarathon-panel p{color:#555D78}
+.sport-page .lime-button{background:#3975D7;color:#fff}
+.sport-page .lime-button svg{color:#F2C94C}
+.sport-page .lime-button:hover{background:#7956D8}
+.archive-section{background:#F0EEF5}
+.season-accordion,.season-accordion:last-child,.season-event{border-color:#E0DFE7}
+.season-accordion summary{color:#20243A}
+.season-accordion summary span:nth-child(2),.season-event>span:first-child,.season-event small{color:#777D91}
+.sport-page-contact h2{color:#fff}
+.sport-page-contact a:last-child{color:#F2C94C}
+@media(max-width:760px){.nav,.sport-page .nav{background:#F7F5F0}}
