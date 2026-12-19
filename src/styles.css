@@ -254,3 +254,27 @@ body{background:#F7F5F0;color:#20243A}
   from{transform:translateX(0)}
   to{transform:translateX(-50%)}
 }
+
+
+/* Force the continuous marquee animation across mobile and desktop browsers */
+.ticker{display:block!important;overflow:hidden!important;position:relative}
+.ticker-track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  width:max-content!important;
+  max-width:none!important;
+  animation:molniyaMarqueeFinal 22s linear infinite!important;
+  -webkit-animation:molniyaMarqueeFinal 22s linear infinite!important;
+  animation-play-state:running!important;
+  -webkit-animation-play-state:running!important;
+  transform:translate3d(0,0,0);
+}
+.ticker-group{display:flex!important;flex:0 0 auto!important;width:max-content!important}
+@keyframes molniyaMarqueeFinal{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(-50%,0,0)}
+}
+@-webkit-keyframes molniyaMarqueeFinal{
+  0%{-webkit-transform:translate3d(0,0,0)}
+  100%{-webkit-transform:translate3d(-50%,0,0)}
+}
