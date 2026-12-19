@@ -213,3 +213,48 @@ body{background:#F7F5F0;color:#20243A}
 .sport-page-contact h2{color:#fff}
 .sport-page-contact a:last-child{color:#F2C94C}
 @media(max-width:760px){.nav,.sport-page .nav{background:#F7F5F0}}
+
+
+/* Continuous loop: the four pillars of Molniya */
+.ticker{
+  overflow:hidden;
+  background:#ECEAF4;
+  color:#20243A;
+  padding:18px 0;
+  white-space:nowrap;
+  border-top:1px solid #E0DFE7;
+  border-bottom:1px solid #E0DFE7;
+}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  animation:molniyaTicker 34s linear infinite;
+  will-change:transform;
+}
+.ticker-group{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:clamp(22px,3.8vw,58px);
+  padding-right:clamp(22px,3.8vw,58px);
+  word-spacing:normal;
+}
+.ticker-group span{
+  padding:0;
+  font:700 clamp(20px,2.4vw,30px)/1 Oswald,sans-serif;
+  letter-spacing:.08em;
+  color:#20243A;
+}
+.ticker-group i{
+  color:#7956D8;
+  font-style:normal;
+  font-size:clamp(15px,1.8vw,22px);
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes molniyaTicker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+}
