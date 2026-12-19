@@ -18,6 +18,7 @@ function App() {
   if (path === 'sport') return <SportPage />;
   if (path === 'media') return <MediaPage />;
   if (path === 'partners') return <PartnersPage />;
+  if (path === 'people') return <PeoplePage />;
   return <HomePage />;
 }
 
@@ -109,6 +110,48 @@ function PartnersPage() {
   </main>;
 }
 
+function PeoplePage() {
+  return <main className="people-page">
+    <header className="header">
+      <a className="brand" href="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
+      <nav className="nav"><a href="/">ГЛАВНАЯ</a><a href="/sport">SPORT</a><a href="/media">MEDIA</a><a href="#team">КОМАНДА</a><a href="#join">СТАТЬ ЧАСТЬЮ</a></nav>
+      <a className="header-cta" href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">ВОЛОНТЁРСТВО <ArrowUpRight size={15}/></a>
+    </header>
+    <section className="people-hero">
+      <a className="people-back" href="/"><ArrowLeft size={16}/> НА ГЛАВНУЮ</a>
+      <div className="people-kicker">МОЛНИЯ / PEOPLE / ЛЮДИ И СООБЩЕСТВО</div>
+      <div className="people-hero-grid">
+        <div><span className="people-eyebrow">ЗА КАЖДЫМ СОБЫТИЕМ СТОЯТ ЛЮДИ</span><h1>В ЦЕНТРЕ<br/><em>ВСЕГДА</em><br/>ЧЕЛОВЕК.</h1><p>Те, кто выходит на старт. Кто встречает участников, помогает за кулисами, рассказывает истории и поддерживает движение. «Молния» начинается с людей.</p><a className="people-primary" href="#join">НАЙТИ СВОЁ МЕСТО <ArrowDownRight size={17}/></a></div>
+        <div className="people-hero-image"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1400&q=85" alt="Участники спортивного сообщества"/><span>ОДНА КОМАНДА. МНОГО ИСТОРИЙ.</span></div>
+      </div>
+      <div className="people-hero-foot"><span>АНО ФСО «МОЛНИЯ»</span><span>ЖЕЛЕЗНОГОРСК · С 2015 ГОДА</span><span>ЛЮДИ → ДВИЖЕНИЕ</span></div>
+    </section>
+    <section className="people-manifesto"><span>01 / НАШЕ СООБЩЕСТВО</span><h2>НЕ ВАЖНО,<br/>С ЧЕГО ТЫ <em>НАЧИНАЕШЬ.</em></h2><p>Можно впервые прийти на городской старт, поддержать друга на финише, стать волонтёром или предложить собственную идею. Здесь важны участие, открытость и желание делать что-то вместе.</p></section>
+    <section className="people-team" id="team">
+      <div className="people-section-head"><div><span>02 / КОМАНДА</span><h2>ЛЮДИ,<br/><em>КОТОРЫЕ СОЗДАЮТ.</em></h2></div><p>На официальном сайте «Молнии» представлены люди, отвечающие за развитие организации, проекты и журнал.</p></div>
+      <div className="people-team-grid">
+        <article><span>01 / РУКОВОДСТВО</span><div className="people-avatar"><Users size={34}/></div><h3>МИХАИЛ<br/>ПРУДКОВ</h3><p>Директор АНО ФСО «Молния», главный редактор журнала.</p></article>
+        <article><span>02 / УПРАВЛЕНИЕ</span><div className="people-avatar avatar-blue"><Users size={34}/></div><h3>ИВАН<br/>КУЗОРО</h3><p>Исполнительный директор.</p></article>
+        <article><span>03 / КРЕАТИВ</span><div className="people-avatar avatar-yellow"><Users size={34}/></div><h3>ИРИНА<br/>КУЗОРО</h3><p>Креативный директор.</p></article>
+        <article><span>04 / РАЗВИТИЕ</span><div className="people-avatar avatar-purple"><Users size={34}/></div><h3>ЕВГЕНИЯ<br/>СТЕПАНОВА</h3><p>Директор по развитию, направление онлайн-забегов.</p></article>
+      </div>
+      <p className="people-team-note">Состав и должности приведены по информации официального сайта организации. По мере обновления данных этот раздел можно дополнить историями и портретами команды.</p>
+      <a className="people-text-link" href="https://molniya26.ru/nko" target="_blank" rel="noreferrer">ОФИЦИАЛЬНАЯ ИНФОРМАЦИЯ ОБ ОРГАНИЗАЦИИ <ArrowUpRight size={16}/></a>
+    </section>
+    <section className="people-roles">
+      <div className="people-section-head"><div><span>03 / КАК БЫТЬ ЧАСТЬЮ</span><h2>У КАЖДОГО<br/><em>СВОЯ РОЛЬ.</em></h2></div><p>Не обязательно быть профессиональным спортсменом или иметь специальный опыт. Можно присоединиться так, как тебе близко.</p></div>
+      <div className="people-role-list">
+        <article><b>01</b><div><h3>УЧАСТНИК</h3><p>Выходи на старт, пробуй новые дистанции, поддерживай других и создавай собственную спортивную историю.</p></div><a href="/sport">К СОБЫТИЯМ <ArrowUpRight size={16}/></a></article>
+        <article><b>02</b><div><h3>ВОЛОНТЁР</h3><p>Помогай проводить события, встречать участников и делать городские проекты возможными.</p></div><a href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">В СООБЩЕСТВО <ArrowUpRight size={16}/></a></article>
+        <article><b>03</b><div><h3>АВТОР ИЛИ ФОТОГРАФ</h3><p>Рассказывай о людях, снимай моменты и предлагай темы для журнала «Молния».</p></div><a href="/media">В MEDIA <ArrowUpRight size={16}/></a></article>
+        <article><b>04</b><div><h3>ИНИЦИАТОР</h3><p>Приноси идеи и предлагай совместные проекты, которые могут быть полезны городу.</p></div><a href="/partners">К СОТРУДНИЧЕСТВУ <ArrowUpRight size={16}/></a></article>
+      </div>
+    </section>
+    <section className="people-join" id="join"><span>04 / ПРИСОЕДИНЯЙСЯ</span><h2>ТВОЁ МЕСТО<br/><em>ЕСТЬ В КОМАНДЕ.</em></h2><p>Начни с того, что тебе интересно. Следи за новостями, выбирай события или напиши нам — будем рады знакомству.</p><div><a className="people-primary" href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">СООБЩЕСТВО «МОЛНИЯ» <ArrowUpRight size={16}/></a><a className="people-secondary" href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">СТАТЬ ВОЛОНТЁРОМ <ArrowUpRight size={16}/></a></div></section>
+    <footer className="footer"><a className="brand" href="/"><span className="brand-mark"><Zap size={17} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК · КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">VK</a><a href="mailto:info@molniya26.ru">EMAIL</a></div><small>© МОЛНИЯ · PEOPLE</small></footer>
+  </main>;
+}
+
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
@@ -116,7 +159,7 @@ function HomePage() {
       <header className="header">
         <a className="brand" href="/" aria-label="Молния — главная"><span className="brand-mark"><Zap size={19} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-          <a href="/sport" onClick={() => setMenuOpen(false)}>SPORT</a><a href="/media" onClick={() => setMenuOpen(false)}>MEDIA</a><a href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer">COFFEE ↗</a><a href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">COMMUNITY ↗</a><a href="/partners" onClick={() => setMenuOpen(false)}>PARTNERS</a>
+          <a href="/sport" onClick={() => setMenuOpen(false)}>SPORT</a><a href="/media" onClick={() => setMenuOpen(false)}>MEDIA</a><a href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer">COFFEE ↗</a><a href="/people" onClick={() => setMenuOpen(false)}>PEOPLE</a><a href="/partners" onClick={() => setMenuOpen(false)}>PARTNERS</a>
         </nav>
         <a className="header-cta" href="/sport#calendar">БЛИЖАЙШИЕ СТАРТЫ <ArrowUpRight size={15} /></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X /> : <Menu />}</button>
@@ -130,7 +173,7 @@ function HomePage() {
       </section>
       <section className="intro section" id="about"><div className="section-kicker"><span>01 — О НАС</span><span>НЕ ПРОСТО СПОРТ</span></div><div className="intro-grid"><h2>ГОРОД<br />В <em>ДВИЖЕНИИ.</em></h2><div className="intro-copy"><p>«Молния» — это больше, чем спортивные старты. Это люди, которые поддерживают друг друга, открывают новые возможности и меняют город к лучшему.</p><a className="text-link" href="#partners-content">ПОЗНАКОМИТЬСЯ С НАМИ <ArrowUpRight size={17} /></a></div></div></section>
       <section className="sport section" id="sport"><div className="section-kicker"><span>02 — SPORT</span><span>ВЫХОДИ НА СТАРТ</span></div><div className="sport-panel"><img src="https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=1800&q=85" alt="Спортсмены бегут по трассе" /><div className="sport-overlay" /><div className="sport-content"><span className="tag">ТВОЙ СЛЕДУЮЩИЙ ШАГ</span><h2>СПОРТ —<br /><em>ЧАСТЬ ИСТОРИИ.</em></h2><p>Календарь событий, информация об участии, история стартов и спортивные результаты — в одном месте.</p><a className="lime-button" href="/sport">ОТКРЫТЬ SPORT <ArrowUpRight size={17} /></a></div><span className="sport-number">01</span></div><div className="feature-row"><div><strong>СТАРТЫ</strong><span>События для разных уровней подготовки</span></div><div><strong>РЕЗУЛЬТАТЫ</strong><span>Протоколы и история выступлений</span></div><div><strong>СООБЩЕСТВО</strong><span>Люди, которые бегут рядом</span></div></div></section>
-      <section className="departments section"><div className="section-kicker"><span>03 — НАШ МИР</span><span>БОЛЬШЕ, ЧЕМ ФИНИШ</span></div><div className="department-grid"><a className="department media-card" href="/media"><span className="department-index">01 / STORIES</span><div><h3>MEDIA<span>↗</span></h3><p>Истории, эмоции и моменты, которые хочется сохранить.</p></div></a><a className="department coffee-card" href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer"><span className="department-index">02 / COFFEE</span><div><h3>COFFEE<span>↗</span></h3><p>Место встретиться, выдохнуть и зарядиться энергией.</p></div></a><a className="department community-card" href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer"><span className="department-index">03 / PEOPLE</span><div><h3>COMMUNITY<span>↗</span></h3><p>Волонтёры и люди, благодаря которым всё возможно.</p></div></a><a className="department partners-card" href="#partners-content"><span className="department-index">04 / TOGETHER</span><div><h3>PARTNERS<span>↗</span></h3><p>Объединяем усилия и создаём проекты вместе.</p></div></a></div></section>
+      <section className="departments section"><div className="section-kicker"><span>03 — НАШ МИР</span><span>БОЛЬШЕ, ЧЕМ ФИНИШ</span></div><div className="department-grid"><a className="department media-card" href="/media"><span className="department-index">01 / STORIES</span><div><h3>MEDIA<span>↗</span></h3><p>Истории, эмоции и моменты, которые хочется сохранить.</p></div></a><a className="department coffee-card" href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer"><span className="department-index">02 / COFFEE</span><div><h3>COFFEE<span>↗</span></h3><p>Место встретиться, выдохнуть и зарядиться энергией.</p></div></a><a className="department community-card" href="/people"><span className="department-index">03 / PEOPLE</span><div><h3>COMMUNITY<span>↗</span></h3><p>Волонтёры и люди, благодаря которым всё возможно.</p></div></a><a className="department partners-card" href="#partners-content"><span className="department-index">04 / TOGETHER</span><div><h3>PARTNERS<span>↗</span></h3><p>Объединяем усилия и создаём проекты вместе.</p></div></a></div></section>
       <section className="content-section section" id="media-content"><div className="section-kicker"><span>04 — MEDIA</span><span>СПОРТИВНЫЙ ОНЛАЙН-ЖУРНАЛ</span></div><div className="content-intro"><div><span className="tag">ЧИТАЕТ ВЕСЬ ГОРОД</span><h2>ИСТОРИИ,<br/><em>КОТОРЫЕ ДВИЖУТ.</em></h2></div><p>Журнал «Молния» рассказывает о спортивной жизни Железногорска, Красноярска и ближайших городов: анонсы, репортажи, фотографии, видеоотчёты и истории участников.</p></div><div className="media-topics"><article><span>01 / ДАЙДЖЕСТ</span><h3>Спортивные новости</h3><p>Анонсы предстоящих событий и отчёты о прошедших соревнованиях.</p></article><article><span>02 / ЛЮДИ</span><h3>Истории участников</h3><p>Личный опыт, впечатления, достижения спортсменов и разговоры с интересными людьми.</p></article><article><span>03 / РЕПОРТАЖИ</span><h3>Фото и видео</h3><p>Материалы с места событий, фотоподборки, видео и специальные проекты.</p></article><article><span>04 / ИСТОРИЯ</span><h3>Журнал с 2015 года</h3><p>Первая публикация в сообществе вышла 25 мая 2015 года. История проекта и архив материалов будут собраны здесь.</p></article></div><a className="text-link" href="/media">ОТКРЫТЬ ОТДЕЛЬНУЮ СТРАНИЦУ MEDIA <ArrowUpRight size={17}/></a></section>
       <section className="content-section section" id="partners-content"><div className="section-kicker"><span>05 — PARTNERS</span><span>АНО ФСО «МОЛНИЯ»</span></div><div className="content-intro"><div><span className="tag">СПОРТ. ЛЮДИ. ГОРОД.</span><h2>ОБЪЕДИНЯЕМ<br/><em>ВОКРУГ ДВИЖЕНИЯ.</em></h2></div><p>«Молния» — автономная некоммерческая организация, которая развивает любительский спорт, создаёт спортивные события, освещает жизнь города и привлекает людей к совместным инициативам.</p></div><div className="partner-facts"><div><strong>МИССИЯ</strong><p>Объединять людей, которым близки здоровый образ жизни, совместное развитие, общение и самореализация.</p></div><div><strong>НАПРАВЛЕНИЯ</strong><p>Спортивные мероприятия, медийные проекты, волонтёрство и общественные инициативы.</p></div><div><strong>ГЕОГРАФИЯ</strong><p>Железногорск и ближайшие территории Красноярского края.</p></div><div><strong>ИСТОРИЯ</strong><p>Деятельность началась в 2015 году. Официальная регистрация организации состоялась 26 февраля 2018 года.</p></div></div><div className="partner-contact"><div><span className="tag">СОТРУДНИЧЕСТВО</span><h3>СОЗДАДИМ<br/>ЧТО-ТО <em>ВМЕСТЕ.</em></h3><p>Партнёрство в спортивных событиях, совместных проектах и поддержке городских инициатив.</p></div><div><a href="tel:+79131779379">+7 913 177-93-79</a><a href="mailto:info@molniya26.ru">info@molniya26.ru</a><a className="text-link" href="https://molniya26.ru/nko" target="_blank" rel="noreferrer">ОРГАНИЗАЦИЯ И ДОКУМЕНТЫ <ArrowUpRight size={17}/></a><a className="text-link" href="/partners">ПРЕЗЕНТАЦИЯ ДЛЯ ПАРТНЁРОВ <ArrowUpRight size={17}/></a></div></div></section>
       <section className="closing"><div className="closing-mark"><Zap size={34} fill="currentColor" /></div><p>МОЛНИЯ — ЭТО<br />ЛЮДИ И <em>ИДЕИ.</em></p><a href="/sport" className="lime-button">В SPORT <ArrowUpRight size={17} /></a></section><footer className="footer"><a className="brand" href="/"><span className="brand-mark"><Zap size={17} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК, КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" aria-label="ВКонтакте"><span>VK</span></a><a href="https://molniya26.ru/" aria-label="Старый официальный сайт"><ArrowUpRight size={17}/></a></div><small>© МОЛНИЯ · DIGITAL PLATFORM</small></footer>
