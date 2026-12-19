@@ -520,3 +520,75 @@ body{background:#F7F5F0;color:#20243A}
  .people-page .header-cta{display:none}
 }
 @media(max-width:420px){.people-team-grid{grid-template-columns:1fr}.people-team-grid article{min-height:260px}.people-avatar{margin:24px 0 16px}.people-join>div{flex-direction:column;align-items:flex-start}}
+
+
+/* COFFEE — warm, welcoming space within the Molniya platform */
+.coffee-page{min-height:100vh;background:#F7F5F0;color:#20243A}
+.coffee-page .header{background:#F7F5F0}
+.coffee-hero{background:#25263A;color:#fff;padding:30px 6vw 25px;overflow:hidden}
+.coffee-back{display:inline-flex;align-items:center;gap:9px;color:#F2C94C;font-size:10px;letter-spacing:.13em;margin-bottom:45px}
+.coffee-kicker,.coffee-section-head>div>span,.coffee-about>span,.coffee-menu>div:first-child>span,.coffee-contact>span{font-size:10px;letter-spacing:.16em;color:#C3C5D2}
+.coffee-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:35px 0 48px}
+.coffee-eyebrow{font-size:10px;letter-spacing:.14em;color:#F2C94C}
+.coffee-hero h1{font:700 clamp(60px,8.5vw,110px)/.88 Oswald,Impact,sans-serif;letter-spacing:-.045em;margin:24px 0}
+.coffee-hero h1 em,.coffee-about h2 em,.coffee-section-head h2 em,.coffee-menu h2 em,.coffee-contact h2 em{font-style:normal;color:#F2C94C}
+.coffee-hero-grid>div:first-child>p{max-width:470px;color:#E0DFE2;font-size:15px;line-height:1.8;margin:25px 0 28px}
+.coffee-primary{display:inline-flex;align-items:center;gap:13px;padding:16px 20px;background:#F2C94C;color:#25263A;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.1em}
+.coffee-primary:hover{background:#7956D8;color:#fff}
+.coffee-hero-image{height:clamp(320px,40vw,510px);position:relative;overflow:hidden}
+.coffee-hero-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
+.coffee-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(37,38,58,.65),transparent 55%)}
+.coffee-hero-image span{position:absolute;z-index:1;bottom:22px;left:22px;font-size:9px;letter-spacing:.14em;color:#fff}
+.coffee-hero-foot{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #55566A;padding-top:18px;font-size:9px;letter-spacing:.12em;color:#D0D0D8}
+.coffee-about{padding:90px 8vw;background:#ECEAF4}
+.coffee-about>span,.coffee-section-head>div>span{color:#7956D8}
+.coffee-about h2,.coffee-section-head h2,.coffee-menu h2,.coffee-contact h2{font:700 clamp(46px,7vw,86px)/.94 Oswald,Impact,sans-serif;color:#20243A;letter-spacing:-.03em;margin:22px 0}
+.coffee-about h2 em,.coffee-section-head h2 em{color:#7956D8}
+.coffee-about p{max-width:670px;margin:0 0 0 auto;color:#555D78;font-size:16px;line-height:1.85}
+.coffee-moments{padding:90px 8vw;background:#F7F5F0}
+.coffee-section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
+.coffee-section-head>p{max-width:350px;color:#777D91;font-size:14px;line-height:1.75;margin:0}
+.coffee-moment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.coffee-moment{min-height:330px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:#E8E1D8}
+.coffee-moment:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,36,58,.88),rgba(32,36,58,.05) 80%)}
+.coffee-moment>*{position:relative;z-index:1}
+.coffee-moment>span{font-size:9px;letter-spacing:.13em;color:#F2C94C}
+.coffee-moment h3{font:700 31px/.98 Oswald,sans-serif;color:#fff;margin:17px 0 10px}
+.coffee-moment p{max-width:300px;color:#E2E2E8;font-size:12px;line-height:1.7;margin:0}
+.moment-one{background:linear-gradient(135deg,#7956D8,#25263A)}
+.moment-two{background:linear-gradient(135deg,#3975D7,#25263A)}
+.moment-three{background:linear-gradient(135deg,#B9824B,#25263A)}
+.coffee-menu{padding:90px 8vw;background:#ECEAF4;display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center}
+.coffee-menu>div:first-child>span,.coffee-contact>span{color:#7956D8}
+.coffee-menu h2 em{color:#7956D8}
+.coffee-menu>div:first-child>p{max-width:550px;color:#555D78;font-size:14px;line-height:1.8;margin:22px 0 25px}
+.coffee-menu-card{min-height:300px;background:#25263A;color:#F2C94C;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;gap:13px}
+.coffee-menu-icon{width:90px;height:90px;border-radius:50%;background:#F2C94C;color:#25263A;display:grid;place-items:center;margin-bottom:12px}
+.coffee-menu-card strong{font:700 25px Oswald;letter-spacing:.04em}
+.coffee-menu-card span{font-size:9px;letter-spacing:.15em}
+.coffee-menu-card small{font-size:11px;color:#D0D0D8}
+.coffee-contact{padding:90px 8vw;background:#F2C94C;color:#20243A}
+.coffee-contact>span{color:#20243A}
+.coffee-contact h2{color:#20243A;margin:22px 0}
+.coffee-contact h2 em{color:#7956D8}
+.coffee-contact>p{max-width:510px;color:#454963;font-size:15px;line-height:1.8}
+.coffee-contact>a{display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:#20243A;font-size:10px;font-weight:800;letter-spacing:.1em}
+.coffee-page .footer{background:#F7F5F0}
+@media(max-width:850px){.coffee-moment-grid{grid-template-columns:1fr 1fr}.coffee-moment:last-child{grid-column:1/-1;min-height:260px}}
+@media(max-width:700px){
+ .coffee-hero{padding:25px 6vw}.coffee-back{margin-bottom:35px}
+ .coffee-hero-grid{grid-template-columns:1fr;gap:28px;padding:25px 0 35px}
+ .coffee-hero h1{font-size:clamp(60px,15vw,96px)}
+ .coffee-hero-image{height:330px}
+ .coffee-hero-foot{flex-wrap:wrap;font-size:8px}.coffee-hero-foot span:last-child{flex-basis:100%}
+ .coffee-about,.coffee-moments,.coffee-menu,.coffee-contact{padding:68px 6vw}
+ .coffee-about p{margin:24px 0 0;font-size:14px}
+ .coffee-section-head{align-items:flex-start;flex-direction:column;gap:10px}
+ .coffee-menu{grid-template-columns:1fr;gap:30px}
+ .coffee-menu-card{min-height:240px}
+ .coffee-page .nav{display:flex;position:static;flex-direction:row;gap:12px;padding:0;border:0;background:#F7F5F0;overflow-x:auto;max-width:48vw}
+ .coffee-page .nav a{font-size:8px;white-space:nowrap}
+ .coffee-page .header{padding:0 4%;gap:10px}
+ .coffee-page .header-cta{display:none}
+}
+@media(max-width:420px){.coffee-moment-grid{grid-template-columns:1fr}.coffee-moment:last-child{grid-column:auto}.coffee-moment{min-height:260px}}
