@@ -433,3 +433,18 @@ body{background:#F7F5F0;color:#20243A}
  .partners-page .header-cta{display:none}
 }
 @media(max-width:420px){.partners-cards{grid-template-columns:1fr}.partners-card{min-height:240px}.partners-card>svg{margin:25px 0 15px}}
+
+
+/* PARTNERS visual footer labels: keep both captions clear and separated */
+.partners-visual>span,.partners-visual>small{
+  bottom:18px;
+  font-size:8px;
+  letter-spacing:.09em;
+  line-height:1.35;
+}
+.partners-visual>span{left:18px;max-width:56%;white-space:normal}
+.partners-visual>small{right:18px;left:auto;max-width:34%;text-align:right;white-space:normal}
+@media(max-width:700px){
+  .partners-visual>span{left:14px;max-width:58%;font-size:7px;letter-spacing:.07em}
+  .partners-visual>small{right:14px;max-width:32%;font-size:7px;letter-spacing:.06em}
+}
