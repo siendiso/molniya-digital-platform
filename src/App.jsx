@@ -20,7 +20,7 @@ function App() {
       </header>
 
       <section className="hero">
-        <div className="hero-topline"><span>ЖЕЛЕЗНОГОРСК · С 2020</span><span className="live"><i /> ДВИЖЕНИЕ НЕ ОСТАНАВЛИВАЕТСЯ</span></div>
+        <div className="hero-topline"><span>ЖЕЛЕЗНОГОРСК · КРАСНОЯРСКИЙ КРАЙ</span><span className="live"><i /> ДВИЖЕНИЕ НЕ ОСТАНАВЛИВАЕТСЯ</span></div>
         <div className="hero-title-wrap">
           <p className="eyebrow">СПОРТ. ЛЮДИ. ГОРОД.</p>
           <h1>МЫ СОЗДАЁМ<br /><span>ДВИЖЕНИЕ</span><b>↗</b></h1>
@@ -65,7 +65,7 @@ function App() {
       <section className="closing">
         <div className="closing-mark"><Zap size={34} fill="currentColor" /></div><p>ГОРОД ДВИЖЕТСЯ,<br />КОГДА ДВИЖЕМСЯ <em>МЫ.</em></p><a href="https://molniya26.ru/" target="_blank" rel="noreferrer" className="lime-button">ПРИСОЕДИНИТЬСЯ <ArrowUpRight size={17} /></a>
       </section>
-      <footer className="footer"><a className="brand" href="#"><span className="brand-mark"><Zap size={17} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК, КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" aria-label="ВКонтакте"><span>VK</span></a><a href="https://molniya26.ru/" aria-label="Сайт"><Instagram size={17}/></a><a href="https://t.me/" aria-label="Telegram"><Send size={16}/></a></div><small>© МОЛНИЯ · DIGITAL PLATFORM</small></footer>
+      <footer className="footer"><a className="brand" href="#"><span className="brand-mark"><Zap size={17} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК, КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" aria-label="ВКонтакте"><span>VK</span></a><a href="https://molniya26.ru/" aria-label="Официальный сайт"><ArrowUpRight size={17}/></a></div><small>© МОЛНИЯ · DIGITAL PLATFORM</small></footer>
     </main>
   );
 }
