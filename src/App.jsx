@@ -72,7 +72,7 @@ function PartnersPage() {
       <div className="partners-kicker">МОЛНИЯ / PARTNERS / СОТРУДНИЧЕСТВО</div>
       <div className="partners-hero-grid">
         <div><span className="partners-eyebrow">КОГДА ИДЕИ ВСТРЕЧАЮТСЯ С ДВИЖЕНИЕМ</span><h1>СОЗДАЁМ<br/><em>ВОЗМОЖНОСТИ</em><br/>ВМЕСТЕ.</h1><p>Объединяем спорт, медиа и городские инициативы. Открыты к партнёрствам, которые помогают хорошим идеям становиться реальными событиями.</p><a className="partners-primary" href="mailto:info@molniya26.ru?subject=Партнёрство%20с%20Молнией">СТАТЬ ПАРТНЁРОМ <ArrowUpRight size={17}/></a></div>
-        <div className="partners-visual"><div className="partners-orbit orbit-one"></div><div className="partners-orbit orbit-two"></div><div className="partners-bolt"><Zap size={116} fill="currentColor"/></div><span>PEOPLE · SPORT · MEDIA · CITY</span><small>ЖЕЛЕЗНОГОРСК / С 2015 ГОДА</small></div>
+        <div className="partners-visual"><div className="partners-orbit orbit-one"></div><div className="partners-orbit orbit-two"></div><div className="partners-bolt"><Zap size={116} fill="currentColor"/></div><span>PEOPLE · SPORT · MEDIA</span><small>ЖЕЛЕЗНОГОРСК</small></div>
       </div>
       <div className="partners-hero-foot"><span>АНО ФСО «МОЛНИЯ»</span><span>ЖЕЛЕЗНОГОРСК · КРАСНОЯРСКИЙ КРАЙ</span><span>ИДЕИ → ДЕЙСТВИЯ</span></div>
     </section>
