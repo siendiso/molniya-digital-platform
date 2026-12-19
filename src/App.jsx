@@ -50,6 +50,22 @@ function App() {
           <span className="sport-number">01</span>
         </div>
         <div className="feature-row"><div><strong>СТАРТЫ</strong><span>События для разных уровней подготовки</span></div><div><strong>РЕЗУЛЬТАТЫ</strong><span>История выступлений и достижения</span></div><div><strong>СООБЩЕСТВО</strong><span>Люди, которые бегут рядом</span></div></div>
+        <div className="sport-details">
+          <div className="sport-details-heading">
+            <div><span className="tag">АРХИВ СЕЗОНА</span><h3>СЕЗОН <em>2026</em></h3></div>
+            <a className="text-link" href="https://www.molniya26.ru/race" target="_blank" rel="noreferrer">ВСЕ СОРЕВНОВАНИЯ <ArrowUpRight size={17} /></a>
+          </div>
+          <div className="race-list">
+            <a className="race-item" href="https://www.molniya26.ru/race" target="_blank" rel="noreferrer"><span className="race-date">12 / 04 / 2026</span><span className="race-name">Пробег «День космонавтики»</span><span className="race-type">ЛЕГКОАТЛЕТИЧЕСКИЙ ПРОБЕГ</span><ArrowUpRight /></a>
+            <a className="race-item" href="https://www.molniya26.ru/race" target="_blank" rel="noreferrer"><span className="race-date">04 / 07 / 2026</span><span className="race-name">Ночной забег «Сумеречные огни»</span><span className="race-type">НОЧНОЙ ЗАБЕГ</span><ArrowUpRight /></a>
+            <a className="race-item" href="https://www.molniya26.ru/reshetnev_halfmarathon" target="_blank" rel="noreferrer"><span className="race-date">08 / 11 / 2026</span><span className="race-name">Полумарафон имени М. Ф. Решетнёва</span><span className="race-type">ПОЛУМАРАФОН · ЖЕЛЕЗНОГОРСК</span><ArrowUpRight /></a>
+          </div>
+          <div className="sport-extra-links">
+            <a href="https://molniya26.ru/online" target="_blank" rel="noreferrer"><strong>ОНЛАЙН-ЗАБЕГИ</strong><span>Выбирай место и время самостоятельно <ArrowUpRight size={15}/></span></a>
+            <a href="https://www.molniya26.ru/race" target="_blank" rel="noreferrer"><strong>ПОДТЯГИВАНИЕ</strong><span>Кубок Железногорска и этапы соревнований <ArrowUpRight size={15}/></span></a>
+          </div>
+          <p className="sport-archive-note">Даты выше относятся к сезону 2026 года и приведены как архив. Информация о следующем сезоне появится после официального объявления организаторов.</p>
+        </div>
       </section>
 
       <section className="departments section">
