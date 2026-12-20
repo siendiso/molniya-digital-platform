@@ -17,6 +17,7 @@ const seasons = [
 function App() {
   const path = window.location.pathname.split('/').filter(Boolean).join('/');
   if (path === 'register') return <RegistrationPage />;
+  if (path === 'organizer') return <OrganizerPage />;
   if (path === 'sport') return <SportPage />;
   if (path === 'media') return <MediaPage />;
   if (path === 'partners') return <PartnersPage />;
@@ -362,6 +363,110 @@ function RegistrationPage() {
       {error && <p role="alert" style={{ marginTop: 20, padding: 14, background: '#fff0ed', color: '#9a3525', lineHeight: 1.5 }}>{error}</p>}
     </div>
     <footer style={{ maxWidth: 720, margin: '30px auto', display: 'flex', justifyContent: 'space-between', color: '#777', fontSize: 11, letterSpacing: '.08em' }}><span>ЖЕЛЕЗНОГОРСК · МОЛНИЯ</span><span>© DIGITAL PLATFORM</span></footer>
+  </main>;
+}
+
+
+function OrganizerPage() {
+  const [session, setSession] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [counts, setCounts] = useState({});
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+      setProfile(null);
+      setEvents([]);
+      setCounts({});
+      setError('');
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!supabase || !session?.user) return;
+    let active = true;
+    const load = async () => {
+      setError('');
+      const { data: profileRow, error: profileError } = await supabase
+        .from('profiles').select('id,full_name,role').eq('id', session.user.id).single();
+      if (!active) return;
+      if (profileError) { setError('Не удалось проверить права доступа: ' + profileError.message); return; }
+      setProfile(profileRow);
+      if (!['organizer', 'admin'].includes(profileRow.role)) return;
+      const { data: eventRows, error: eventError } = await supabase
+        .from('events').select('id,title,starts_at,location,status,created_by').order('created_at', { ascending: false });
+      if (!active) return;
+      if (eventError) { setError('Не удалось загрузить мероприятия: ' + eventError.message); return; }
+      setEvents(eventRows || []);
+      const results = await Promise.all((eventRows || []).map(async item => {
+        const { count } = await supabase.from('registrations').select('id', { count: 'exact', head: true }).eq('event_id', item.id);
+        return [item.id, count || 0];
+      }));
+      if (active) setCounts(Object.fromEntries(results));
+    };
+    load();
+    return () => { active = false; };
+  }, [session]);
+
+  const handleLogin = async event => {
+    event.preventDefault();
+    if (!supabase) return;
+    setBusy(true); setError(''); setMessage('');
+    const { error: loginError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (loginError) setError(loginError.message);
+    else setMessage('Вход выполнен.');
+    setBusy(false);
+  };
+
+  const shell = { minHeight: '100vh', background: '#101426', color: '#f7f7fb', padding: '28px 6vw 80px', fontFamily: 'inherit' };
+  const panel = { maxWidth: 1050, margin: '48px auto 0', background: '#191f36', border: '1px solid rgba(255,255,255,.1)', borderRadius: 12, padding: 'clamp(22px,4vw,42px)' };
+  const field = { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, marginBottom: 18, padding: 14, border: '1px solid #444b68', borderRadius: 6, background: '#101426', color: '#fff', font: 'inherit' };
+  const button = { border: 0, borderRadius: 6, padding: '15px 20px', background: '#f5d547', color: '#171717', fontWeight: 800, cursor: 'pointer' };
+  return <main style={shell}>
+    <a className="brand" href="/" style={{ color: '#fff', textDecoration: 'none' }}><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
+    <div style={panel}>
+      <div style={{ color: '#a99cff', fontSize: 12, fontWeight: 800, letterSpacing: '.14em' }}>МОЛНИЯ / СЛУЖЕБНЫЙ РАЗДЕЛ</div>
+      <h1 style={{ fontSize: 'clamp(38px,7vw,68px)', lineHeight: .98, letterSpacing: '-.05em', margin: '18px 0' }}>КАБИНЕТ<br/><span style={{ color: '#f5d547' }}>ОРГАНИЗАТОРА.</span></h1>
+      {!isSupabaseConfigured ? <p>Подключение к базе данных пока недоступно.</p> : !session ? <>
+        <p style={{ color: '#c4c7d7', lineHeight: 1.6 }}>Войдите под личной учётной записью, выданной главным администратором «Молнии».</p>
+        <form onSubmit={handleLogin} style={{ maxWidth: 480 }}>
+          <label>ЭЛЕКТРОННАЯ ПОЧТА<input required type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} style={field}/></label>
+          <label>ПАРОЛЬ<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} style={field}/></label>
+          <button disabled={busy} style={{...button, width:'100%', opacity:busy?.65:1}}>{busy ? 'ВХОД…' : 'ВОЙТИ В КАБИНЕТ'}</button>
+        </form>
+      </> : <>
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:16, flexWrap:'wrap', margin:'26px 0', padding:18, background:'#222a46', borderRadius:8 }}>
+          <div><strong>{profile?.full_name || session.user.email}</strong><div style={{ color:'#b9bfd4', fontSize:13, marginTop:5 }}>{session.user.email} · {profile?.role || 'проверка доступа'}</div></div>
+          <button type="button" onClick={()=>supabase.auth.signOut()} style={{...button, background:'#a99cff'}}>ВЫЙТИ</button>
+        </div>
+        {profile && !['organizer','admin'].includes(profile.role) ? <p style={{ padding:18, background:'#3b2940', borderRadius:8, lineHeight:1.6 }}>У этой учётной записи нет доступа к кабинету организатора. Обратитесь к главному администратору.</p> : profile ? <>
+          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'end', gap:16, flexWrap:'wrap' }}>
+            <div><div style={{ color:'#a99cff', fontSize:12, letterSpacing:'.12em' }}>ВАША РАБОЧАЯ ОБЛАСТЬ</div><h2 style={{ fontSize:28, margin:'8px 0' }}>Мероприятия</h2></div>
+            <div style={{ color:'#c4c7d7', fontSize:13 }}>Всего доступно: <strong style={{ color:'#f5d547' }}>{events.length}</strong></div>
+          </div>
+          {events.length ? <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:14, marginTop:22 }}>
+            {events.map(item=><article key={item.id} style={{ padding:20, borderRadius:8, background:'#222a46', borderTop:'3px solid #a99cff' }}>
+              <div style={{ color:'#f5d547', fontSize:11, fontWeight:800, letterSpacing:'.1em' }}>{item.status === 'published' ? 'ОПУБЛИКОВАНО' : item.status === 'finished' ? 'ЗАВЕРШЕНО' : 'ЧЕРНОВИК'}</div>
+              <h3 style={{ fontSize:20, margin:'12px 0' }}>{item.title}</h3>
+              <p style={{ color:'#c4c7d7', fontSize:13, lineHeight:1.6 }}>{item.starts_at ? new Date(item.starts_at+'T00:00:00').toLocaleDateString('ru-RU') : 'Дата не указана'}{item.location ? ' · '+item.location : ''}</p>
+              <div style={{ borderTop:'1px solid #414966', paddingTop:12, color:'#c4c7d7', fontSize:13 }}>Заявок: <strong style={{ color:'#fff' }}>{counts[item.id] ?? '—'}</strong></div>
+            </article>)}
+          </div> : <p style={{ marginTop:22, padding:20, background:'#222a46', borderRadius:8, color:'#c4c7d7', lineHeight:1.6 }}>Пока нет назначенных или созданных вами мероприятий. Когда администратор назначит вам старт, он появится здесь.</p>}
+        </> : <p style={{ color:'#c4c7d7' }}>Проверяем права доступа…</p>}
+      </>}
+      {message && <p role="status" style={{ marginTop:20, color:'#b9f4c8' }}>{message}</p>}
+      {error && <p role="alert" style={{ marginTop:20, padding:14, background:'#472b35', borderRadius:6, color:'#ffd0d0', lineHeight:1.5 }}>{error}</p>}
+    </div>
+    <footer style={{ maxWidth:1050, margin:'28px auto', color:'#aeb4ca', fontSize:11, letterSpacing:'.08em', display:'flex', justifyContent:'space-between' }}><span>ЖЕЛЕЗНОГОРСК · МОЛНИЯ</span><a href="/register" style={{ color:'#f5d547' }}>КАБИНЕТ УЧАСТНИКА ↗</a></footer>
   </main>;
 }
 
