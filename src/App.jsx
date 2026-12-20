@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, Camera, Menu, Play, Trophy, Users, X, Zap } from 'lucide-react';
 
 const seasons = [
@@ -15,6 +16,7 @@ const seasons = [
 
 function App() {
   const path = window.location.pathname.split('/').filter(Boolean).join('/');
+  if (path === 'register') return <RegistrationPage />;
   if (path === 'sport') return <SportPage />;
   if (path === 'media') return <MediaPage />;
   if (path === 'partners') return <PartnersPage />;
@@ -32,7 +34,7 @@ function SportPage() {
   })).filter(season => season.events.length > 0);
 
   return <main className="sport-page">
-    <header className="header"><a className="brand" href="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><nav className="nav"><a href="/">ГЛАВНАЯ</a><a href="#calendar">КАЛЕНДАРЬ</a><a href="#archive">АРХИВ</a><a href="#pullup">ПОДТЯГИВАНИЕ</a></nav><a className="header-cta" href="tel:+79131779379">СВЯЗАТЬСЯ <ArrowUpRight size={15}/></a></header>
+    <header className="header"><a className="brand" href="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><nav className="nav"><a href="/">ГЛАВНАЯ</a><a href="#calendar">КАЛЕНДАРЬ</a><a href="#archive">АРХИВ</a><a href="#pullup">ПОДТЯГИВАНИЕ</a></nav><a className="header-cta" href="/register">РЕГИСТРАЦИЯ <ArrowUpRight size={15}/></a></header>
     <section className="sport-hero-page"><a className="back-link" href="/"><ArrowLeft size={16}/> НА ГЛАВНУЮ</a><div className="sport-page-kicker">МОЛНИЯ / SPORT / ЖЕЛЕЗНОГОРСК</div><h1>ВЫХОДИ<br/><em>НА СТАРТ.</em></h1><p>Беговые события, спортивные проекты и люди, которые двигаются вперёд вместе.</p><div className="sport-page-photo"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=2000&q=85" alt="Участники бегового старта"/><span>КАЖДЫЙ СТАРТ — НОВАЯ ИСТОРИЯ</span></div></section>
     <section className="sport-page-facts"><div><CalendarDays/><strong>ЕЖЕГОДНО</strong><span>Календарь городских стартов</span></div><div><Users/><strong>ДЛЯ ВСЕХ</strong><span>Любительский спорт и сообщество</span></div><div><Trophy/><strong>С 2018 ГОДА</strong><span>История соревнований в архиве</span></div></section>
     <section className="sport-page-section" id="calendar"><div className="sport-page-heading"><span>01 / КАЛЕНДАРЬ</span><h2>СЕЗОН <em>2027</em></h2><p>Новые даты и условия участия опубликуем после официального объявления организаторов.</p></div><div className="next-start-card"><div><span className="tag">СЛЕДИТЕ ЗА ОБНОВЛЕНИЯМИ</span><h3>СЛЕДУЮЩИЙ СТАРТ<br/>УЖЕ НА ГОРИЗОНТЕ.</h3><p>Вернитесь сюда, чтобы узнать дату, дистанции, положение и условия регистрации.</p></div><a href="https://vk.ru/molniya26" target="_blank" rel="noreferrer" className="lime-button">НОВОСТИ ОРГАНИЗАТОРА <ArrowUpRight size={16}/></a></div></section>
@@ -224,6 +226,143 @@ function HomePage() {
       <section className="closing"><div className="closing-mark"><Zap size={34} fill="currentColor" /></div><p>МОЛНИЯ — ЭТО<br />ЛЮДИ И <em>ИДЕИ.</em></p><a href="/sport" className="lime-button">В SPORT <ArrowUpRight size={17} /></a></section><footer className="footer"><a className="brand" href="/"><span className="brand-mark"><Zap size={17} fill="currentColor" /></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК, КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" aria-label="ВКонтакте"><span>VK</span></a><a href="https://molniya26.ru/" aria-label="Старый официальный сайт"><ArrowUpRight size={17}/></a></div><small>© МОЛНИЯ · DIGITAL PLATFORM</small></footer>
     </main>
   );
+}
+
+
+function RegistrationPage() {
+  const [mode, setMode] = useState('signup');
+  const [session, setSession] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [registrations, setRegistrations] = useState([]);
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [selectedEvent, setSelectedEvent] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!supabase || !session?.user) {
+      setEvents([]);
+      setRegistrations([]);
+      return;
+    }
+    let active = true;
+    const load = async () => {
+      const [{ data: eventRows, error: eventError }, { data: registrationRows }] = await Promise.all([
+        supabase.from('events').select('id,title,description,starts_at,location').eq('status', 'published').order('starts_at', { ascending: true }),
+        supabase.from('registrations').select('id,event_id,full_name,status,created_at').order('created_at', { ascending: false })
+      ]);
+      if (!active) return;
+      if (eventError) setError('Не удалось загрузить список стартов. Проверьте настройки базы данных.');
+      setEvents(eventRows || []);
+      setRegistrations(registrationRows || []);
+      if (eventRows?.length && !selectedEvent) setSelectedEvent(eventRows[0].id);
+      setFullName(session.user.user_metadata?.full_name || '');
+      setEmail(session.user.email || '');
+    };
+    load();
+    return () => { active = false; };
+  }, [session]);
+
+  const handleAuth = async (event) => {
+    event.preventDefault();
+    if (!supabase) return;
+    setBusy(true); setError(''); setMessage('');
+    try {
+      if (mode === 'signup') {
+        const { data, error: authError } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { full_name: fullName.trim() } }
+        });
+        if (authError) throw authError;
+        if (data.session) setMessage('Аккаунт создан. Добро пожаловать в «Молнию»!');
+        else setMessage('Почти готово! Проверьте почту и подтвердите регистрацию, затем войдите в аккаунт.');
+      } else {
+        const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (authError) throw authError;
+        setMessage('Вы успешно вошли в аккаунт.');
+      }
+    } catch (e) {
+      setError(e.message || 'Не удалось выполнить действие. Попробуйте ещё раз.');
+    } finally { setBusy(false); }
+  };
+
+  const handleRegistration = async (event) => {
+    event.preventDefault();
+    if (!supabase || !session?.user || !selectedEvent) return;
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const { error: insertError } = await supabase.from('registrations').insert({
+        event_id: selectedEvent,
+        user_id: session.user.id,
+        full_name: fullName.trim(),
+        email: session.user.email
+      });
+      if (insertError) throw insertError;
+      setMessage('Заявка отправлена! Её статус появится в личном кабинете.');
+      const { data } = await supabase.from('registrations').select('id,event_id,full_name,status,created_at').order('created_at', { ascending: false });
+      setRegistrations(data || []);
+    } catch (e) {
+      setError(e.code === '23505' ? 'Вы уже зарегистрированы на этот старт.' : (e.message || 'Не удалось отправить заявку.'));
+    } finally { setBusy(false); }
+  };
+
+  const shell = { minHeight: '100vh', background: '#f5f4f0', color: '#171717', padding: '28px 6vw 80px', fontFamily: 'inherit' };
+  const panel = { maxWidth: 720, margin: '54px auto 0', background: '#fff', borderRadius: 4, padding: 'clamp(24px,5vw,52px)', boxShadow: '0 16px 55px rgba(0,0,0,.06)' };
+  const field = { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, marginBottom: 20, padding: '15px 14px', border: '1px solid #d8d8d3', borderRadius: 3, background: '#fff', color: '#171717', font: 'inherit' };
+  const button = { border: 0, borderRadius: 3, padding: '16px 22px', background: '#f0d51b', color: '#171717', fontWeight: 800, letterSpacing: '.04em', cursor: 'pointer', width: '100%' };
+  return <main style={shell}>
+    <a className="brand" href="/" style={{ color: '#171717', textDecoration: 'none' }}><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
+    <div style={panel}>
+      <a href="/sport" style={{ color: '#656565', textDecoration: 'none', fontSize: 12, letterSpacing: '.08em' }}>← НАЗАД В SPORT</a>
+      <div style={{ marginTop: 34, color: '#6e60c8', fontSize: 12, fontWeight: 800, letterSpacing: '.12em' }}>МОЛНИЯ / ЛИЧНЫЙ КАБИНЕТ</div>
+      <h1 style={{ fontSize: 'clamp(38px,7vw,68px)', lineHeight: .98, letterSpacing: '-.05em', margin: '16px 0' }}>{session ? <>ТВОИ<br/><em>СТАРТЫ.</em></> : <>БУДЬ<br/><em>В ДВИЖЕНИИ.</em></>}</h1>
+      <p style={{ color: '#666', lineHeight: 1.65, marginBottom: 28 }}>{session ? 'Вы вошли в систему. Выбирайте опубликованный старт и отправляйте заявку.' : 'Создай аккаунт участника, чтобы регистрироваться на события «Молнии» и следить за своими заявками.'}</p>
+      {!isSupabaseConfigured ? <div style={{ padding: 18, background: '#fff6d8', borderLeft: '4px solid #e4c51b', lineHeight: 1.6 }}>
+        <strong>Регистрация пока не подключена к базе данных.</strong><br/>Нужно создать проект Supabase и добавить его Project URL и публичный ключ в настройки переменных окружения Vercel. После этого форма начнёт работать с реальными аккаунтами.
+      </div> : !session ? <>
+        <div style={{ display: 'flex', gap: 10, borderBottom: '1px solid #e5e5e1', marginBottom: 26 }}>
+          <button type="button" onClick={() => {setMode('signup');setError('');setMessage('');}} style={{ padding: '12px 4px', border: 0, borderBottom: mode === 'signup' ? '3px solid #f0d51b' : '3px solid transparent', background: 'none', fontWeight: 800, cursor: 'pointer' }}>СОЗДАТЬ АККАУНТ</button>
+          <button type="button" onClick={() => {setMode('login');setError('');setMessage('');}} style={{ padding: '12px 4px', border: 0, borderBottom: mode === 'login' ? '3px solid #f0d51b' : '3px solid transparent', background: 'none', fontWeight: 800, cursor: 'pointer' }}>ВОЙТИ</button>
+        </div>
+        <form onSubmit={handleAuth}>
+          {mode === 'signup' && <><label>ИМЯ И ФАМИЛИЯ<input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Как к вам обращаться" style={field}/></label></>}
+          <label>ЭЛЕКТРОННАЯ ПОЧТА<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com" style={field}/></label>
+          <label>ПАРОЛЬ<input required type="password" minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Не менее 8 символов" style={field}/></label>
+          <button disabled={busy} style={{...button, opacity: busy ? .65 : 1}}>{busy ? 'ПОДОЖДИТЕ…' : mode === 'signup' ? 'СОЗДАТЬ АККАУНТ' : 'ВОЙТИ В АККАУНТ'}</button>
+        </form>
+      </> : <>
+        <div style={{ padding: 16, background: '#f4f2ff', marginBottom: 24, lineHeight: 1.5 }}>
+          <strong>{session.user.email}</strong><br/><button type="button" onClick={async()=>{await supabase.auth.signOut();setMessage('Вы вышли из аккаунта.');}} style={{ marginTop: 8, padding: 0, border: 0, background: 'none', color: '#6556bd', textDecoration: 'underline', cursor: 'pointer' }}>Выйти</button>
+        </div>
+        <form onSubmit={handleRegistration}>
+          <label>ИМЯ И ФАМИЛИЯ<input required value={fullName} onChange={e=>setFullName(e.target.value)} style={field}/></label>
+          <label>ВЫБЕРИТЕ СТАРТ<select required value={selectedEvent} onChange={e=>setSelectedEvent(e.target.value)} style={field}><option value="">Выберите событие</option>{events.map(item=><option key={item.id} value={item.id}>{item.title}{item.starts_at ? ' — '+new Date(item.starts_at+'T00:00:00').toLocaleDateString('ru-RU') : ''}</option>)}</select></label>
+          {events.length === 0 && <p style={{ color: '#777', lineHeight: 1.6 }}>Сейчас нет опубликованных событий для регистрации. Когда организаторы добавят старт в календарь, он появится здесь.</p>}
+          <button disabled={busy || !events.length} style={{...button, opacity: busy || !events.length ? .55 : 1}}>{busy ? 'ОТПРАВЛЯЕМ…' : 'ОТПРАВИТЬ ЗАЯВКУ'}</button>
+        </form>
+        <div style={{ marginTop: 38 }}>
+          <h2 style={{ fontSize: 23, letterSpacing: '-.03em' }}>МОИ ЗАЯВКИ</h2>
+          {registrations.length ? registrations.map(item=><div key={item.id} style={{ padding: '16px 0', borderTop: '1px solid #e8e8e4' }}><strong>{events.find(ev=>ev.id===item.event_id)?.title || 'Спортивный старт'}</strong><div style={{ color: '#777', marginTop: 6, fontSize: 13 }}>Статус: {item.status === 'confirmed' ? 'Подтверждена' : item.status === 'cancelled' ? 'Отменена' : 'Ожидает подтверждения'}</div></div>) : <p style={{ color: '#777' }}>Пока нет отправленных заявок.</p>}
+        </div>
+      </>}
+      {message && <p role="status" style={{ marginTop: 20, padding: 14, background: '#eef7ed', color: '#285d2c', lineHeight: 1.5 }}>{message}</p>}
+      {error && <p role="alert" style={{ marginTop: 20, padding: 14, background: '#fff0ed', color: '#9a3525', lineHeight: 1.5 }}>{error}</p>}
+    </div>
+    <footer style={{ maxWidth: 720, margin: '30px auto', display: 'flex', justifyContent: 'space-between', color: '#777', fontSize: 11, letterSpacing: '.08em' }}><span>ЖЕЛЕЗНОГОРСК · МОЛНИЯ</span><span>© DIGITAL PLATFORM</span></footer>
+  </main>;
 }
 
 export default App;
