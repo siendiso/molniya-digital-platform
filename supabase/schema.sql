@@ -87,7 +87,13 @@ for all to authenticated using (exists (
 
 drop policy if exists "Members create own registrations" on public.registrations;
 create policy "Members create own registrations" on public.registrations
-for insert to authenticated with check (user_id = auth.uid());
+for insert to authenticated with check (
+  user_id = auth.uid()
+  and exists (
+    select 1 from public.events e
+    where e.id = event_id and e.status = 'published'
+  )
+);
 drop policy if exists "Members view own registrations" on public.registrations;
 create policy "Members view own registrations" on public.registrations
 for select to authenticated using (user_id = auth.uid() or exists (
