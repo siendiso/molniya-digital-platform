@@ -631,3 +631,24 @@ body{background:#F7F5F0;color:#20243A}
   .media-page .nav{max-width:45vw;gap:10px}
   .media-page .nav a{font-size:7px}
 }
+
+/* MEDIA — selected archive stories */
+.media-stories{padding:90px 8vw;background:#ECEAF4}
+.media-stories-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+.media-story-card{display:flex;flex-direction:column;min-width:0;background:#F7F5F0;color:#20243A;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.media-story-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px rgba(32,36,58,.12)}
+.media-story-image{height:210px;position:relative;background-size:cover;background-position:center}
+.media-story-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,36,58,.72),transparent 65%)}
+.media-story-image>span{position:absolute;z-index:1;left:17px;bottom:15px;color:#fff;font-size:8px;letter-spacing:.13em}
+.story-image-one{background-image:url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=85')}
+.story-image-two{background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85')}
+.story-image-three{background-image:url('https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1000&q=85')}
+.media-story-copy{padding:23px;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.media-story-copy>span{font-size:9px;letter-spacing:.14em;color:#7956D8}
+.media-story-copy h3{font:700 clamp(24px,3vw,34px)/.98 Oswald,sans-serif;margin:16px 0 12px}
+.media-story-copy p{font-size:12px;line-height:1.7;color:#555D78;margin:0 0 22px}
+.media-story-copy b{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:9px;letter-spacing:.1em;color:#3975D7}
+.media-stories-more{display:inline-flex;align-items:center;gap:12px;margin-top:27px;color:#20243A;font-size:10px;font-weight:800;letter-spacing:.1em;text-decoration:none}
+.media-stories-more svg{color:#7956D8}
+@media(max-width:760px){.media-stories{padding:68px 6vw}.media-stories-grid{grid-template-columns:1fr 1fr}.story-feature{grid-column:1/-1}.media-story-image{height:180px}}
+@media(max-width:460px){.media-stories-grid{grid-template-columns:1fr}.story-feature{grid-column:auto}.media-story-image{height:210px}}
