@@ -441,7 +441,7 @@ function OrganizerPage() {
         <form onSubmit={handleLogin} style={{ maxWidth: 480 }}>
           <label>ЭЛЕКТРОННАЯ ПОЧТА<input required type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} style={field}/></label>
           <label>ПАРОЛЬ<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} style={field}/></label>
-          <button disabled={busy} style={{...button, width:'100%', opacity:busy?.65:1}}>{busy ? 'ВХОД…' : 'ВОЙТИ В КАБИНЕТ'}</button>
+          <button disabled={busy} style={{...button, width:'100%', opacity:busy ? 0.65 : 1}}>{busy ? 'ВХОД…' : 'ВОЙТИ В КАБИНЕТ'}</button>
         </form>
       </> : <>
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', gap:16, flexWrap:'wrap', margin:'26px 0', padding:18, background:'#222a46', borderRadius:8 }}>
