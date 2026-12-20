@@ -592,3 +592,42 @@ body{background:#F7F5F0;color:#20243A}
  .coffee-page .header-cta{display:none}
 }
 @media(max-width:420px){.coffee-moment-grid{grid-template-columns:1fr}.coffee-moment:last-child{grid-column:auto}.coffee-moment{min-height:260px}}
+
+
+/* MEDIA mobile navigation — keep section links reachable on phones */
+@media(max-width:700px){
+  .media-page .header{
+    padding:0 4%;
+    gap:10px;
+    min-height:70px;
+    height:auto;
+    flex-wrap:nowrap;
+  }
+  .media-page .nav{
+    display:flex;
+    position:static;
+    flex-direction:row;
+    align-items:center;
+    gap:13px;
+    padding:0;
+    border:0;
+    background:#F7F5F0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    max-width:48vw;
+    min-width:0;
+    scrollbar-width:none;
+    white-space:nowrap;
+  }
+  .media-page .nav::-webkit-scrollbar{display:none}
+  .media-page .nav a{
+    flex:0 0 auto;
+    font-size:8px;
+    white-space:nowrap;
+  }
+  .media-page .header-cta{display:none}
+}
+@media(max-width:390px){
+  .media-page .nav{max-width:45vw;gap:10px}
+  .media-page .nav a{font-size:7px}
+}
