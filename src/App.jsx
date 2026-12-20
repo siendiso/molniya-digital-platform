@@ -18,7 +18,7 @@ function App() {
   if (path === 'sport') return <SportPage />;
   if (path === 'media') return <MediaPage />;
   if (path === 'partners') return <PartnersPage />;
-  if (path === 'people') return <PeoplePage />;
+  if (path === 'people' || path === 'community') return <PeoplePage />;
   if (path === 'coffee') return <CoffeePage />;
   return <HomePage />;
 }
