@@ -377,6 +377,9 @@ function OrganizerPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [newEvent, setNewEvent] = useState({ title: '', description: '', starts_at: '', location: '' });
 
   useEffect(() => {
     if (!supabase) return;
@@ -427,6 +430,42 @@ function OrganizerPage() {
     setBusy(false);
   };
 
+  const handleCreateEvent = async event => {
+    event.preventDefault();
+    if (!supabase || !session?.user) return;
+    setCreating(true); setError(''); setMessage('');
+    const transliteration = {
+      а:'a', б:'b', в:'v', г:'g', д:'d', е:'e', ё:'yo', ж:'zh', з:'z', и:'i', й:'y',
+      к:'k', л:'l', м:'m', н:'n', о:'o', п:'p', р:'r', с:'s', т:'t', у:'u', ф:'f',
+      х:'h', ц:'ts', ч:'ch', ш:'sh', щ:'sch', ъ:'', ы:'y', ь:'', э:'e', ю:'yu', я:'ya'
+    };
+    const baseSlug = newEvent.title.trim().toLocaleLowerCase('ru')
+      .replace(/[а-яё]/g, char => transliteration[char] ?? '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event';
+    const slug = baseSlug + '-' + Date.now().toString(36);
+    try {
+      const { data, error: insertError } = await supabase.from('events').insert({
+        slug,
+        title: newEvent.title.trim(),
+        description: newEvent.description.trim() || null,
+        starts_at: newEvent.starts_at || null,
+        location: newEvent.location.trim() || null,
+        status: 'draft',
+        created_by: session.user.id
+      }).select('id,title,starts_at,location,status,created_by').single();
+      if (insertError) throw insertError;
+      setEvents(current => [data, ...current]);
+      setCounts(current => ({ ...current, [data.id]: 0 }));
+      setNewEvent({ title: '', description: '', starts_at: '', location: '' });
+      setShowCreateForm(false);
+      setMessage('Черновик мероприятия создан. Он пока не виден участникам.');
+    } catch (e) {
+      setError(e.message || 'Не удалось создать мероприятие. Попробуйте ещё раз.');
+    } finally {
+      setCreating(false);
+    }
+  };
+
   const shell = { minHeight: '100vh', background: '#101426', color: '#f7f7fb', padding: '28px 6vw 80px', fontFamily: 'inherit' };
   const panel = { maxWidth: 1050, margin: '48px auto 0', background: '#191f36', border: '1px solid rgba(255,255,255,.1)', borderRadius: 12, padding: 'clamp(22px,4vw,42px)' };
   const field = { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, marginBottom: 18, padding: 14, border: '1px solid #444b68', borderRadius: 6, background: '#101426', color: '#fff', font: 'inherit' };
@@ -451,8 +490,30 @@ function OrganizerPage() {
         {profile && !['organizer','admin'].includes(profile.role) ? <p style={{ padding:18, background:'#3b2940', borderRadius:8, lineHeight:1.6 }}>У этой учётной записи нет доступа к кабинету организатора. Обратитесь к главному администратору.</p> : profile ? <>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'end', gap:16, flexWrap:'wrap' }}>
             <div><div style={{ color:'#a99cff', fontSize:12, letterSpacing:'.12em' }}>ВАША РАБОЧАЯ ОБЛАСТЬ</div><h2 style={{ fontSize:28, margin:'8px 0' }}>Мероприятия</h2></div>
-            <div style={{ color:'#c4c7d7', fontSize:13 }}>Всего доступно: <strong style={{ color:'#f5d547' }}>{events.length}</strong></div>
+            <div style={{ display:'flex', alignItems:'center', gap:14, flexWrap:'wrap' }}>
+              <div style={{ color:'#c4c7d7', fontSize:13 }}>Всего доступно: <strong style={{ color:'#f5d547' }}>{events.length}</strong></div>
+              <button type="button" onClick={()=>{setShowCreateForm(value=>!value);setError('');setMessage('');}} style={{...button, background:'#f5d547'}}>{showCreateForm ? 'ЗАКРЫТЬ ФОРМУ' : '+ СОЗДАТЬ МЕРОПРИЯТИЕ'}</button>
+            </div>
           </div>
+          {showCreateForm && <form onSubmit={handleCreateEvent} style={{ marginTop:22, padding:22, background:'#222a46', border:'1px solid #414966', borderRadius:8 }}>
+            <div style={{ color:'#a99cff', fontSize:12, fontWeight:800, letterSpacing:'.12em', marginBottom:14 }}>НОВОЕ МЕРОПРИЯТИЕ / ЧЕРНОВИК</div>
+            <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>НАЗВАНИЕ МЕРОПРИЯТИЯ
+              <input required maxLength={140} value={newEvent.title} onChange={e=>setNewEvent(current=>({...current,title:e.target.value}))} placeholder="Например, Городской спортивный праздник" style={field}/>
+            </label>
+            <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>ДАТА ПРОВЕДЕНИЯ
+              <input type="date" value={newEvent.starts_at} onChange={e=>setNewEvent(current=>({...current,starts_at:e.target.value}))} style={field}/>
+            </label>
+            <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>МЕСТО ПРОВЕДЕНИЯ
+              <input maxLength={180} value={newEvent.location} onChange={e=>setNewEvent(current=>({...current,location:e.target.value}))} placeholder="Город, площадка или адрес" style={field}/>
+            </label>
+            <label style={{display:'block', marginBottom:16, color:'#e6e8f2', fontSize:13}}>ОПИСАНИЕ
+              <textarea rows={4} maxLength={3000} value={newEvent.description} onChange={e=>setNewEvent(current=>({...current,description:e.target.value}))} placeholder="Кратко расскажите о мероприятии" style={{...field, resize:'vertical'}}/>
+            </label>
+            <div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}>
+              <button type="submit" disabled={creating} style={{...button,opacity:creating?.65:1}}>{creating ? 'СОХРАНЯЕМ…' : 'СОХРАНИТЬ ЧЕРНОВИК'}</button>
+              <span style={{color:'#b9bfd4',fontSize:12}}>Черновик не отображается в открытой регистрации.</span>
+            </div>
+          </form>}
           {events.length ? <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:14, marginTop:22 }}>
             {events.map(item=><article key={item.id} style={{ padding:20, borderRadius:8, background:'#222a46', borderTop:'3px solid #a99cff' }}>
               <div style={{ color:'#f5d547', fontSize:11, fontWeight:800, letterSpacing:'.1em' }}>{item.status === 'published' ? 'ОПУБЛИКОВАНО' : item.status === 'finished' ? 'ЗАВЕРШЕНО' : 'ЧЕРНОВИК'}</div>
