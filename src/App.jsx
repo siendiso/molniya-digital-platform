@@ -510,7 +510,7 @@ function OrganizerPage() {
               <textarea rows={4} maxLength={3000} value={newEvent.description} onChange={e=>setNewEvent(current=>({...current,description:e.target.value}))} placeholder="Кратко расскажите о мероприятии" style={{...field, resize:'vertical'}}/>
             </label>
             <div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}>
-              <button type="submit" disabled={creating} style={{...button,opacity:creating?.65:1}}>{creating ? 'СОХРАНЯЕМ…' : 'СОХРАНИТЬ ЧЕРНОВИК'}</button>
+              <button type="submit" disabled={creating} style={{...button,opacity:creating ? 0.65 : 1}}>{creating ? 'СОХРАНЯЕМ…' : 'СОХРАНИТЬ ЧЕРНОВИК'}</button>
               <span style={{color:'#b9bfd4',fontSize:12}}>Черновик не отображается в открытой регистрации.</span>
             </div>
           </form>}
