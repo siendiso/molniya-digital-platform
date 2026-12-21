@@ -370,6 +370,7 @@ function OrganizerPage() {
   const [profile, setProfile] = useState(null);
   const [events, setEvents] = useState([]);
   const [counts, setCounts] = useState({});
+  const [registrationStats, setRegistrationStats] = useState({});
   const [expandedEventId, setExpandedEventId] = useState(null);
   const [registrationsByEvent, setRegistrationsByEvent] = useState({});
   const [loadingRegistrationsId, setLoadingRegistrationsId] = useState(null);
@@ -417,20 +418,31 @@ function OrganizerPage() {
       if (eventError) { setError('Не удалось загрузить мероприятия: ' + eventError.message); return; }
       setEvents(eventRows || []);
       const results = await Promise.all((eventRows || []).map(async item => {
-        const { count, error: countError } = await supabase
+        const { data: registrationRows, error: registrationError } = await supabase
           .from('registrations')
-          .select('id', { count: 'exact', head: true })
+          .select('status')
           .eq('event_id', item.id);
-        if (countError) {
-          return { eventId: item.id, count: 0, error: countError.message };
+        if (registrationError) {
+          return { eventId: item.id, stats: { total: 0, pending: 0, confirmed: 0, cancelled: 0 }, error: registrationError.message };
         }
-        return { eventId: item.id, count: count || 0, error: null };
+        const rows = registrationRows || [];
+        return {
+          eventId: item.id,
+          stats: {
+            total: rows.length,
+            pending: rows.filter(row => row.status === 'pending').length,
+            confirmed: rows.filter(row => row.status === 'confirmed').length,
+            cancelled: rows.filter(row => row.status === 'cancelled').length
+          },
+          error: null
+        };
       }));
       if (!active) return;
-      setCounts(Object.fromEntries(results.map(item => [item.eventId, item.count])));
+      setRegistrationStats(Object.fromEntries(results.map(item => [item.eventId, item.stats])));
+      setCounts(Object.fromEntries(results.map(item => [item.eventId, item.stats.total])));
       const countErrors = results.filter(item => item.error);
       if (countErrors.length) {
-        setError('Не удалось загрузить количество заявок: ' + countErrors[0].error);
+        setError('Не удалось загрузить статистику заявок: ' + countErrors[0].error);
       }
     };
     load();
@@ -646,7 +658,12 @@ function OrganizerPage() {
               <div style={{ color:'#f5d547', fontSize:11, fontWeight:800, letterSpacing:'.1em' }}>{item.status === 'published' ? 'ОПУБЛИКОВАНО' : item.status === 'finished' ? 'ЗАВЕРШЕНО' : 'ЧЕРНОВИК'}</div>
               <h3 style={{ fontSize:20, margin:'12px 0' }}>{item.title}</h3>
               <p style={{ color:'#c4c7d7', fontSize:13, lineHeight:1.6 }}>{item.starts_at ? new Date(item.starts_at+'T00:00:00').toLocaleDateString('ru-RU') : 'Дата не указана'}{item.location ? ' · '+item.location : ''}</p>
-              <div style={{ borderTop:'1px solid #414966', paddingTop:12, color:'#c4c7d7', fontSize:13 }}>Заявок: <strong style={{ color:'#fff' }}>{counts[item.id] ?? '—'}</strong></div>
+              <div style={{ borderTop:'1px solid #414966', paddingTop:12, color:'#c4c7d7', fontSize:13 }}>Заявок всего: <strong style={{ color:'#fff' }}>{counts[item.id] ?? '—'}</strong></div>
+              {registrationStats[item.id] && <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7,marginTop:10}}>
+                <div style={{padding:9,background:'#171d32',borderRadius:6}}><strong style={{display:'block',fontSize:19,color:'#f5d547'}}>{registrationStats[item.id].pending}</strong><span style={{fontSize:10,color:'#c4c7d7'}}>ОЖИДАЮТ</span></div>
+                <div style={{padding:9,background:'#171d32',borderRadius:6}}><strong style={{display:'block',fontSize:19,color:'#9bd7a6'}}>{registrationStats[item.id].confirmed}</strong><span style={{fontSize:10,color:'#c4c7d7'}}>ПРИНЯТЫ</span></div>
+                <div style={{padding:9,background:'#171d32',borderRadius:6}}><strong style={{display:'block',fontSize:19,color:'#d99a58'}}>{registrationStats[item.id].cancelled}</strong><span style={{fontSize:10,color:'#c4c7d7'}}>ОТКЛОНЕНЫ</span></div>
+              </div>}
               <button
                 type="button"
                 onClick={() => handleLoadRegistrations(item.id)}
