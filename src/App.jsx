@@ -413,10 +413,21 @@ function OrganizerPage() {
       if (eventError) { setError('Не удалось загрузить мероприятия: ' + eventError.message); return; }
       setEvents(eventRows || []);
       const results = await Promise.all((eventRows || []).map(async item => {
-        const { count } = await supabase.from('registrations').select('id', { count: 'exact', head: true }).eq('event_id', item.id);
-        return [item.id, count || 0];
+        const { count, error: countError } = await supabase
+          .from('registrations')
+          .select('id', { count: 'exact', head: true })
+          .eq('event_id', item.id);
+        if (countError) {
+          return { eventId: item.id, count: 0, error: countError.message };
+        }
+        return { eventId: item.id, count: count || 0, error: null };
       }));
-      if (active) setCounts(Object.fromEntries(results));
+      if (!active) return;
+      setCounts(Object.fromEntries(results.map(item => [item.eventId, item.count])));
+      const countErrors = results.filter(item => item.error);
+      if (countErrors.length) {
+        setError('Не удалось загрузить количество заявок: ' + countErrors[0].error);
+      }
     };
     load();
     return () => { active = false; };
