@@ -370,6 +370,10 @@ function OrganizerPage() {
   const [profile, setProfile] = useState(null);
   const [events, setEvents] = useState([]);
   const [counts, setCounts] = useState({});
+  const [expandedEventId, setExpandedEventId] = useState(null);
+  const [registrationsByEvent, setRegistrationsByEvent] = useState({});
+  const [loadingRegistrationsId, setLoadingRegistrationsId] = useState(null);
+  const [changingRegistrationId, setChangingRegistrationId] = useState(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -432,6 +436,51 @@ function OrganizerPage() {
     load();
     return () => { active = false; };
   }, [session]);
+
+  const handleLoadRegistrations = async eventId => {
+    if (!supabase || !eventId) return;
+    if (expandedEventId === eventId) {
+      setExpandedEventId(null);
+      return;
+    }
+    setExpandedEventId(eventId);
+    setLoadingRegistrationsId(eventId);
+    setError('');
+    const { data, error: registrationsError } = await supabase
+      .from('registrations')
+      .select('id,event_id,user_id,full_name,email,status,created_at')
+      .eq('event_id', eventId)
+      .order('created_at', { ascending: false });
+    if (registrationsError) {
+      setError('Не удалось загрузить список заявок: ' + registrationsError.message);
+    } else {
+      setRegistrationsByEvent(current => ({ ...current, [eventId]: data || [] }));
+    }
+    setLoadingRegistrationsId(null);
+  };
+
+  const handleRegistrationStatus = async (registrationId, eventId, status) => {
+    if (!supabase || !registrationId) return;
+    setChangingRegistrationId(registrationId);
+    setError('');
+    setMessage('');
+    const { error: statusError } = await supabase.rpc('set_registration_status', {
+      p_registration_id: registrationId,
+      p_status: status
+    });
+    if (statusError) {
+      setError('Не удалось изменить статус заявки: ' + statusError.message);
+    } else {
+      setRegistrationsByEvent(current => ({
+        ...current,
+        [eventId]: (current[eventId] || []).map(item =>
+          item.id === registrationId ? { ...item, status } : item
+        )
+      }));
+      setMessage(status === 'confirmed' ? 'Заявка подтверждена.' : 'Заявка отклонена.');
+    }
+    setChangingRegistrationId(null);
+  };
 
   const handleLogin = async event => {
     event.preventDefault();
@@ -598,6 +647,27 @@ function OrganizerPage() {
               <h3 style={{ fontSize:20, margin:'12px 0' }}>{item.title}</h3>
               <p style={{ color:'#c4c7d7', fontSize:13, lineHeight:1.6 }}>{item.starts_at ? new Date(item.starts_at+'T00:00:00').toLocaleDateString('ru-RU') : 'Дата не указана'}{item.location ? ' · '+item.location : ''}</p>
               <div style={{ borderTop:'1px solid #414966', paddingTop:12, color:'#c4c7d7', fontSize:13 }}>Заявок: <strong style={{ color:'#fff' }}>{counts[item.id] ?? '—'}</strong></div>
+              <button
+                type="button"
+                onClick={() => handleLoadRegistrations(item.id)}
+                style={{...button,marginTop:12,width:'100%',background:'#414966',color:'#fff'}}
+              >{loadingRegistrationsId === item.id ? 'ЗАГРУЖАЕМ…' : expandedEventId === item.id ? 'СКРЫТЬ ЗАЯВКИ' : 'ПОСМОТРЕТЬ ЗАЯВКИ'}</button>
+              {expandedEventId === item.id && <div style={{marginTop:14,padding:14,background:'#171d32',borderRadius:8}}>
+                <div style={{fontSize:12,fontWeight:800,letterSpacing:'.1em',color:'#a99cff',marginBottom:12}}>СПИСОК ЗАЯВОК</div>
+                {loadingRegistrationsId === item.id ? <p style={{color:'#c4c7d7',fontSize:13}}>Загружаем заявки…</p>
+                  : (registrationsByEvent[item.id] || []).length === 0 ? <p style={{color:'#c4c7d7',fontSize:13}}>Пока нет заявок на это мероприятие.</p>
+                  : (registrationsByEvent[item.id] || []).map(registration => <div key={registration.id} style={{padding:'12px 0',borderTop:'1px solid #414966'}}>
+                    <strong style={{display:'block',fontSize:14}}>{registration.full_name || 'Имя не указано'}</strong>
+                    {registration.email && <div style={{color:'#b9bfd4',fontSize:12,marginTop:4,overflowWrap:'anywhere'}}>{registration.email}</div>}
+                    <div style={{color:registration.status === 'confirmed' ? '#b9f4c8' : registration.status === 'cancelled' ? '#ffb9a8' : '#f5d547',fontSize:12,marginTop:7}}>
+                      {registration.status === 'confirmed' ? 'ПОДТВЕРЖДЕНА' : registration.status === 'cancelled' ? 'ОТКЛОНЕНА' : 'ОЖИДАЕТ ПОДТВЕРЖДЕНИЯ'}
+                    </div>
+                    {registration.status === 'pending' && <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:10}}>
+                      <button type="button" disabled={changingRegistrationId === registration.id} onClick={() => handleRegistrationStatus(registration.id,item.id,'confirmed')} style={{...button,padding:'10px 12px',fontSize:11,background:'#9bd7a6',opacity:changingRegistrationId === registration.id ? .65 : 1}}>ПОДТВЕРДИТЬ</button>
+                      <button type="button" disabled={changingRegistrationId === registration.id} onClick={() => handleRegistrationStatus(registration.id,item.id,'cancelled')} style={{...button,padding:'10px 12px',fontSize:11,background:'#d99a58',opacity:changingRegistrationId === registration.id ? .65 : 1}}>ОТКЛОНИТЬ</button>
+                    </div>}
+                  </div>)}
+              </div>}
               <button type="button" onClick={()=>{setEditingEventId(item.id);setEditEvent({title:item.title || '',description:item.description || '',starts_at:item.starts_at || '',location:item.location || ''});setShowCreateForm(false);setError('');setMessage('');}} style={{...button,marginTop:14,width:'100%',background:'#a99cff'}}>РЕДАКТИРОВАТЬ</button>
               {item.status !== 'finished' && <button
                 type="button"
