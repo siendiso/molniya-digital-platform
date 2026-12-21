@@ -471,6 +471,41 @@ function OrganizerPage() {
     setLoadingRegistrationsId(null);
   };
 
+  const handleExportRegistrations = (item) => {
+    const rows = registrationsByEvent[item.id] || [];
+    if (!rows.length) {
+      setMessage('Пока нет заявок для выгрузки.');
+      return;
+    }
+    const csvCell = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+    const statusLabels = {
+      pending: 'Ожидает подтверждения',
+      confirmed: 'Подтверждена',
+      cancelled: 'Отклонена'
+    };
+    const csvRows = [
+      ['Имя и фамилия', 'Электронная почта', 'Статус заявки', 'Дата регистрации'],
+      ...rows.map(registration => [
+        registration.full_name || 'Имя не указано',
+        registration.email || '',
+        statusLabels[registration.status] || registration.status || '',
+        registration.created_at ? new Date(registration.created_at).toLocaleString('ru-RU') : ''
+      ])
+    ];
+    const csv = '\uFEFF' + csvRows.map(row => row.map(csvCell).join(';')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const safeTitle = (item.title || 'meropriyatie').replace(/[\\/:*?"<>|]+/g, '-').trim();
+    link.href = url;
+    link.download = 'molniya-zayavki-' + (safeTitle || 'meropriyatie') + '.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setMessage('Список заявок выгружен в CSV-файл.');
+  };
+
   const handleRegistrationStatus = async (registrationId, eventId, status) => {
     if (!supabase || !registrationId) return;
     setChangingRegistrationId(registrationId);
@@ -677,7 +712,10 @@ function OrganizerPage() {
                 style={{...button,marginTop:12,width:'100%',background:'#414966',color:'#fff'}}
               >{loadingRegistrationsId === item.id ? 'ЗАГРУЖАЕМ…' : expandedEventId === item.id ? 'СКРЫТЬ ЗАЯВКИ' : 'ПОСМОТРЕТЬ ЗАЯВКИ'}</button>
               {expandedEventId === item.id && <div style={{marginTop:14,padding:14,background:'#171d32',borderRadius:8}}>
-                <div style={{fontSize:12,fontWeight:800,letterSpacing:'.1em',color:'#a99cff',marginBottom:12}}>СПИСОК ЗАЯВОК</div>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10,flexWrap:'wrap',marginBottom:12}}>
+                  <div style={{fontSize:12,fontWeight:800,letterSpacing:'.1em',color:'#a99cff'}}>СПИСОК ЗАЯВОК</div>
+                  {!loadingRegistrationsId && (registrationsByEvent[item.id] || []).length > 0 && <button type="button" onClick={() => handleExportRegistrations(item)} style={{...button,padding:'10px 12px',fontSize:11,background:'#9bd7a6'}}>СКАЧАТЬ CSV</button>}
+                </div>
                 {loadingRegistrationsId === item.id ? <p style={{color:'#c4c7d7',fontSize:13}}>Загружаем заявки…</p>
                   : (registrationsByEvent[item.id] || []).length === 0 ? <p style={{color:'#c4c7d7',fontSize:13}}>Пока нет заявок на это мероприятие.</p>
                   : (registrationsByEvent[item.id] || []).map(registration => <div key={registration.id} style={{padding:'12px 0',borderTop:'1px solid #414966'}}>
