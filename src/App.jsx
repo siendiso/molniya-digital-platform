@@ -489,6 +489,13 @@ function OrganizerPage() {
           item.id === registrationId ? { ...item, status } : item
         )
       }));
+      setRegistrationStats(current => {
+        const previous = current[eventId] || { total: 0, pending: 0, confirmed: 0, cancelled: 0 };
+        const updated = { ...previous };
+        if (previous[status] !== undefined) updated[status] += 1;
+        if (previous.pending > 0) updated.pending -= 1;
+        return { ...current, [eventId]: updated };
+      });
       setMessage(status === 'confirmed' ? 'Заявка подтверждена.' : 'Заявка отклонена.');
     }
     setChangingRegistrationId(null);
