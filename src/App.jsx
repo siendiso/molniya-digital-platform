@@ -177,8 +177,7 @@ function CoffeePage() {
     <header className="header">
       <a className="brand" href="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
       <nav className="nav"><a href="/">ГЛАВНАЯ</a><a href="/people">PEOPLE</a><a href="/sport">SPORT</a><a href="#about-coffee">О КОФЕЙНЕ</a><a href="#menu-info">МЕНЮ</a></nav>
-      <a className="header-cta" href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer">МЫ В VK <ArrowUpRight size={15}/></a>
-    </header>
+      <a className="header-cta" href="https://vk.ru/molniya26cafe" target="_blank" rel="noreferrer">МЫ В VK <ArrowUpRight size={15}/></a>    </header>
     <section className="coffee-hero">
       <a className="coffee-back" href="/"><ArrowLeft size={16}/> НА ГЛАВНУЮ</a>
       <div className="coffee-kicker">МОЛНИЯ / COFFEE / МЕСТО ВСТРЕЧИ</div>
@@ -357,8 +356,7 @@ function RegistrationPage() {
         <div style={{ marginTop: 38 }}>
           <h2 style={{ fontSize: 23, letterSpacing: '-.03em' }}>МОИ ЗАЯВКИ</h2>
           {registrations.length ? registrations.map(item=><div key={item.id} style={{ padding: '16px 0', borderTop: '1px solid #e8e8e4' }}><strong>{events.find(ev=>ev.id===item.event_id)?.title || 'Спортивный старт'}</strong><div style={{ color: '#777', marginTop: 6, fontSize: 13 }}>Статус: {item.status === 'confirmed' ? 'Подтверждена' : item.status === 'cancelled' ? 'Отменена' : 'Ожидает подтверждения'}</div></div>) : <p style={{ color: '#777' }}>Пока нет отправленных заявок.</p>}
-        </div>
-      </>}
+        </div>      </>}
       {message && <p role="status" style={{ marginTop: 20, padding: 14, background: '#eef7ed', color: '#285d2c', lineHeight: 1.5 }}>{message}</p>}
       {error && <p role="alert" style={{ marginTop: 20, padding: 14, background: '#fff0ed', color: '#9a3525', lineHeight: 1.5 }}>{error}</p>}
     </div>
@@ -383,6 +381,7 @@ function OrganizerPage() {
   const [editingEventId, setEditingEventId] = useState(null);
   const [editEvent, setEditEvent] = useState({ title: '', description: '', starts_at: '', location: '' });
   const [savingEdit, setSavingEdit] = useState(false);
+  const [changingPublicationId, setChangingPublicationId] = useState(null);
 
   useEffect(() => {
     if (!supabase) return;
@@ -491,6 +490,31 @@ function OrganizerPage() {
     }
   };
 
+  const handlePublication = async (item, publish) => {
+    if (!supabase || !item?.id) return;
+    setChangingPublicationId(item.id);
+    setError('');
+    setMessage('');
+    try {
+      const { error: publicationError } = await supabase.rpc('set_event_publication', {
+        p_event_id: item.id,
+        p_publish: publish
+      });
+      if (publicationError) throw publicationError;
+      setEvents(current => current.map(event => event.id === item.id
+        ? { ...event, status: publish ? 'published' : 'draft' }
+        : event
+      ));
+      setMessage(publish
+        ? 'Мероприятие опубликовано. Теперь оно доступно участникам.'
+        : 'Публикация снята. Мероприятие снова стало черновиком.');
+    } catch (e) {
+      setError(e.message || 'Не удалось изменить публикацию. Попробуйте ещё раз.');
+    } finally {
+      setChangingPublicationId(null);
+    }
+  };
+
   const shell = { minHeight: '100vh', background: '#101426', color: '#f7f7fb', padding: '28px 6vw 80px', fontFamily: 'inherit' };
   const panel = { maxWidth: 1050, margin: '48px auto 0', background: '#191f36', border: '1px solid rgba(255,255,255,.1)', borderRadius: 12, padding: 'clamp(22px,4vw,42px)' };
   const field = { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, marginBottom: 18, padding: 14, border: '1px solid #444b68', borderRadius: 6, background: '#101426', color: '#fff', font: 'inherit' };
@@ -537,8 +561,7 @@ function OrganizerPage() {
             <div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}>
               <button type="submit" disabled={creating} style={{...button,opacity:creating ? 0.65 : 1}}>{creating ? 'СОХРАНЯЕМ…' : 'СОХРАНИТЬ ЧЕРНОВИК'}</button>
               <span style={{color:'#b9bfd4',fontSize:12}}>Черновик не отображается в открытой регистрации.</span>
-            </div>
-          </form>}
+            </div>          </form>}
           {editingEventId && <form onSubmit={handleEditEvent} style={{ marginTop:22, padding:22, background:'#222a46', border:'1px solid #a99cff', borderRadius:8 }}>
             <div style={{ color:'#a99cff', fontSize:12, fontWeight:800, letterSpacing:'.12em', marginBottom:14 }}>РЕДАКТИРОВАНИЕ МЕРОПРИЯТИЯ</div>
             <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>НАЗВАНИЕ МЕРОПРИЯТИЯ
@@ -565,6 +588,12 @@ function OrganizerPage() {
               <p style={{ color:'#c4c7d7', fontSize:13, lineHeight:1.6 }}>{item.starts_at ? new Date(item.starts_at+'T00:00:00').toLocaleDateString('ru-RU') : 'Дата не указана'}{item.location ? ' · '+item.location : ''}</p>
               <div style={{ borderTop:'1px solid #414966', paddingTop:12, color:'#c4c7d7', fontSize:13 }}>Заявок: <strong style={{ color:'#fff' }}>{counts[item.id] ?? '—'}</strong></div>
               <button type="button" onClick={()=>{setEditingEventId(item.id);setEditEvent({title:item.title || '',description:item.description || '',starts_at:item.starts_at || '',location:item.location || ''});setShowCreateForm(false);setError('');setMessage('');}} style={{...button,marginTop:14,width:'100%',background:'#a99cff'}}>РЕДАКТИРОВАТЬ</button>
+              {item.status !== 'finished' && <button
+                type="button"
+                disabled={changingPublicationId === item.id}
+                onClick={() => handlePublication(item, item.status !== 'published')}
+                style={{...button,marginTop:10,width:'100%',background:item.status === 'published' ? '#d99a58' : '#f5d547',opacity:changingPublicationId === item.id ? .65 : 1}}
+              >{changingPublicationId === item.id ? 'ОБНОВЛЯЕМ…' : item.status === 'published' ? 'СНЯТЬ С ПУБЛИКАЦИИ' : 'ОПУБЛИКОВАТЬ'}</button>}
             </article>)}
           </div> : <p style={{ marginTop:22, padding:20, background:'#222a46', borderRadius:8, color:'#c4c7d7', lineHeight:1.6 }}>Пока нет назначенных или созданных вами мероприятий. Когда администратор назначит вам старт, он появится здесь.</p>}
         </> : <p style={{ color:'#c4c7d7' }}>Проверяем права доступа…</p>}
