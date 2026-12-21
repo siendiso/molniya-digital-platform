@@ -380,6 +380,9 @@ function OrganizerPage() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [creating, setCreating] = useState(false);
   const [newEvent, setNewEvent] = useState({ title: '', description: '', starts_at: '', location: '' });
+  const [editingEventId, setEditingEventId] = useState(null);
+  const [editEvent, setEditEvent] = useState({ title: '', description: '', starts_at: '', location: '' });
+  const [savingEdit, setSavingEdit] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -406,7 +409,7 @@ function OrganizerPage() {
       setProfile(profileRow);
       if (!['organizer', 'admin'].includes(profileRow.role)) return;
       const { data: eventRows, error: eventError } = await supabase
-        .from('events').select('id,title,starts_at,location,status,created_by').order('created_at', { ascending: false });
+        .from('events').select('id,title,description,starts_at,location,status,created_by').order('created_at', { ascending: false });
       if (!active) return;
       if (eventError) { setError('Не удалось загрузить мероприятия: ' + eventError.message); return; }
       setEvents(eventRows || []);
@@ -466,6 +469,28 @@ function OrganizerPage() {
     }
   };
 
+  const handleEditEvent = async event => {
+    event.preventDefault();
+    if (!supabase || !editingEventId) return;
+    setSavingEdit(true); setError(''); setMessage('');
+    try {
+      const { data, error: updateError } = await supabase.from('events').update({
+        title: editEvent.title.trim(),
+        description: editEvent.description.trim() || null,
+        starts_at: editEvent.starts_at || null,
+        location: editEvent.location.trim() || null
+      }).eq('id', editingEventId).select('id,title,description,starts_at,location,status,created_by').single();
+      if (updateError) throw updateError;
+      setEvents(current => current.map(item => item.id === data.id ? data : item));
+      setEditingEventId(null);
+      setMessage('Изменения мероприятия сохранены.');
+    } catch (e) {
+      setError(e.message || 'Не удалось сохранить изменения. Попробуйте ещё раз.');
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
   const shell = { minHeight: '100vh', background: '#101426', color: '#f7f7fb', padding: '28px 6vw 80px', fontFamily: 'inherit' };
   const panel = { maxWidth: 1050, margin: '48px auto 0', background: '#191f36', border: '1px solid rgba(255,255,255,.1)', borderRadius: 12, padding: 'clamp(22px,4vw,42px)' };
   const field = { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, marginBottom: 18, padding: 14, border: '1px solid #444b68', borderRadius: 6, background: '#101426', color: '#fff', font: 'inherit' };
@@ -514,12 +539,32 @@ function OrganizerPage() {
               <span style={{color:'#b9bfd4',fontSize:12}}>Черновик не отображается в открытой регистрации.</span>
             </div>
           </form>}
+          {editingEventId && <form onSubmit={handleEditEvent} style={{ marginTop:22, padding:22, background:'#222a46', border:'1px solid #a99cff', borderRadius:8 }}>
+            <div style={{ color:'#a99cff', fontSize:12, fontWeight:800, letterSpacing:'.12em', marginBottom:14 }}>РЕДАКТИРОВАНИЕ МЕРОПРИЯТИЯ</div>
+            <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>НАЗВАНИЕ МЕРОПРИЯТИЯ
+              <input required maxLength={140} value={editEvent.title} onChange={e=>setEditEvent(current=>({...current,title:e.target.value}))} style={field}/>
+            </label>
+            <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>ДАТА ПРОВЕДЕНИЯ
+              <input type="date" value={editEvent.starts_at} onChange={e=>setEditEvent(current=>({...current,starts_at:e.target.value}))} style={field}/>
+            </label>
+            <label style={{display:'block', marginBottom:14, color:'#e6e8f2', fontSize:13}}>МЕСТО ПРОВЕДЕНИЯ
+              <input maxLength={180} value={editEvent.location} onChange={e=>setEditEvent(current=>({...current,location:e.target.value}))} placeholder="Город, площадка или адрес" style={field}/>
+            </label>
+            <label style={{display:'block', marginBottom:16, color:'#e6e8f2', fontSize:13}}>ОПИСАНИЕ
+              <textarea rows={4} maxLength={3000} value={editEvent.description} onChange={e=>setEditEvent(current=>({...current,description:e.target.value}))} placeholder="Кратко расскажите о мероприятии" style={{...field, resize:'vertical'}}/>
+            </label>
+            <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+              <button type="submit" disabled={savingEdit} style={{...button,opacity:savingEdit ? .65 : 1}}>{savingEdit ? 'СОХРАНЯЕМ…' : 'СОХРАНИТЬ ИЗМЕНЕНИЯ'}</button>
+              <button type="button" onClick={()=>setEditingEventId(null)} style={{...button,background:'#a99cff'}}>ОТМЕНИТЬ</button>
+            </div>
+          </form>}
           {events.length ? <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:14, marginTop:22 }}>
             {events.map(item=><article key={item.id} style={{ padding:20, borderRadius:8, background:'#222a46', borderTop:'3px solid #a99cff' }}>
               <div style={{ color:'#f5d547', fontSize:11, fontWeight:800, letterSpacing:'.1em' }}>{item.status === 'published' ? 'ОПУБЛИКОВАНО' : item.status === 'finished' ? 'ЗАВЕРШЕНО' : 'ЧЕРНОВИК'}</div>
               <h3 style={{ fontSize:20, margin:'12px 0' }}>{item.title}</h3>
               <p style={{ color:'#c4c7d7', fontSize:13, lineHeight:1.6 }}>{item.starts_at ? new Date(item.starts_at+'T00:00:00').toLocaleDateString('ru-RU') : 'Дата не указана'}{item.location ? ' · '+item.location : ''}</p>
               <div style={{ borderTop:'1px solid #414966', paddingTop:12, color:'#c4c7d7', fontSize:13 }}>Заявок: <strong style={{ color:'#fff' }}>{counts[item.id] ?? '—'}</strong></div>
+              <button type="button" onClick={()=>{setEditingEventId(item.id);setEditEvent({title:item.title || '',description:item.description || '',starts_at:item.starts_at || '',location:item.location || ''});setShowCreateForm(false);setError('');setMessage('');}} style={{...button,marginTop:14,width:'100%',background:'#a99cff'}}>РЕДАКТИРОВАТЬ</button>
             </article>)}
           </div> : <p style={{ marginTop:22, padding:20, background:'#222a46', borderRadius:8, color:'#c4c7d7', lineHeight:1.6 }}>Пока нет назначенных или созданных вами мероприятий. Когда администратор назначит вам старт, он появится здесь.</p>}
         </> : <p style={{ color:'#c4c7d7' }}>Проверяем права доступа…</p>}
