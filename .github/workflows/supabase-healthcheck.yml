@@ -1,0 +1,27 @@
+name: Supabase activity check
+
+on:
+  schedule:
+    - cron: "17 1,9,17 * * *"
+  workflow_dispatch:
+
+jobs:
+  check-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Supabase Data API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Required GitHub secrets are missing."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --output /dev/null \
+            --write-out "Supabase API responded with HTTP %{http_code}\n" \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/rest/v1/events?select=id&status=eq.published&limit=1"
