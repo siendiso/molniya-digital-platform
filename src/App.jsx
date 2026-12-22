@@ -135,7 +135,7 @@ function PeoplePage() {
     <header className="header">
       <a className="brand" href="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a>
       <nav className="nav"><a href="/">ГЛАВНАЯ</a><a href="/sport">SPORT</a><a href="/media">MEDIA</a><a href="#team">КОМАНДА</a><a href="#join">СТАТЬ ЧАСТЬЮ</a></nav>
-      <a className="header-cta" href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">ВОЛОНТЁРСТВО <ArrowUpRight size={15}/></a>
+      <a className="header-cta" href="https://dobro.ru/organizations/10001208/actions" target="_blank" rel="noreferrer">ВОЛОНТЁРСТВО <ArrowUpRight size={15}/></a>
     </header>
     <section className="people-hero">
       <a className="people-back" href="/"><ArrowLeft size={16}/> НА ГЛАВНУЮ</a>
@@ -162,12 +162,12 @@ function PeoplePage() {
       <div className="people-section-head"><div><span>03 / КАК БЫТЬ ЧАСТЬЮ</span><h2>У КАЖДОГО<br/><em>СВОЯ РОЛЬ.</em></h2></div><p>Не обязательно быть профессиональным спортсменом или иметь специальный опыт. Можно присоединиться так, как тебе близко.</p></div>
       <div className="people-role-list">
         <article><b>01</b><div><h3>УЧАСТНИК</h3><p>Выходи на старт, пробуй новые дистанции, поддерживай других и создавай собственную спортивную историю.</p></div><a href="/sport">К СОБЫТИЯМ <ArrowUpRight size={16}/></a></article>
-        <article><b>02</b><div><h3>ВОЛОНТЁР</h3><p>Помогай проводить события, встречать участников и делать городские проекты возможными.</p></div><a href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">В СООБЩЕСТВО <ArrowUpRight size={16}/></a></article>
+        <article><b>02</b><div><h3>ВОЛОНТЁР</h3><p>Помогай проводить события, встречать участников и делать городские проекты возможными.</p></div><a href="https://dobro.ru/organizations/10001208/actions" target="_blank" rel="noreferrer">В СООБЩЕСТВО <ArrowUpRight size={16}/></a></article>
         <article><b>03</b><div><h3>АВТОР ИЛИ ФОТОГРАФ</h3><p>Рассказывай о людях, снимай моменты и предлагай темы для журнала «Молния».</p></div><a href="/media">В MEDIA <ArrowUpRight size={16}/></a></article>
         <article><b>04</b><div><h3>ИНИЦИАТОР</h3><p>Приноси идеи и предлагай совместные проекты, которые могут быть полезны городу.</p></div><a href="/partners">К СОТРУДНИЧЕСТВУ <ArrowUpRight size={16}/></a></article>
       </div>
     </section>
-    <section className="people-join" id="join"><span>04 / ПРИСОЕДИНЯЙСЯ</span><h2>ТВОЁ МЕСТО<br/><em>ЕСТЬ В КОМАНДЕ.</em></h2><p>Начни с того, что тебе интересно. Следи за новостями, выбирай события или напиши нам — будем рады знакомству.</p><div><a className="people-primary" href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">СООБЩЕСТВО «МОЛНИЯ» <ArrowUpRight size={16}/></a><a className="people-secondary" href="https://vk.ru/molniya26dobro" target="_blank" rel="noreferrer">СТАТЬ ВОЛОНТЁРОМ <ArrowUpRight size={16}/></a></div></section>
+    <section className="people-join" id="join"><span>04 / ПРИСОЕДИНЯЙСЯ</span><h2>ТВОЁ МЕСТО<br/><em>ЕСТЬ В КОМАНДЕ.</em></h2><p>Начни с того, что тебе интересно. Следи за новостями, выбирай события или напиши нам — будем рады знакомству.</p><div><a className="people-primary" href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">СООБЩЕСТВО «МОЛНИЯ» <ArrowUpRight size={16}/></a><a className="people-secondary" href="https://dobro.ru/organizations/10001208/actions" target="_blank" rel="noreferrer">СТАТЬ ВОЛОНТЁРОМ <ArrowUpRight size={16}/></a></div></section>
     <footer className="footer"><a className="brand" href="/"><span className="brand-mark"><Zap size={17} fill="currentColor"/></span><span>МОЛНИЯ<span className="brand-dot">.</span></span></a><span>ЖЕЛЕЗНОГОРСК · КРАСНОЯРСКИЙ КРАЙ</span><div className="socials"><a href="https://vk.ru/molniya26" target="_blank" rel="noreferrer">VK</a><a href="mailto:info@molniya26.ru">EMAIL</a></div><small>© МОЛНИЯ · PEOPLE</small></footer>
   </main>;
 }
