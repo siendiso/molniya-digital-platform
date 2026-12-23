@@ -662,3 +662,10 @@ body{background:#F7F5F0;color:#20243A}
 .sport-archive-tools>span{font-size:10px;color:#777D91;white-space:nowrap}
 .sport-archive-empty{padding:28px;background:#ECEAF4;color:#555D78;font-size:13px}
 @media(max-width:700px){.sport-archive-tools{grid-template-columns:1fr;gap:10px;padding:16px}.sport-archive-tools>span{white-space:normal}}
+
+
+/* Home page entry to the safe portfolio demo */
+.header-demo-cta{display:inline-flex;align-items:center;justify-content:center;padding:12px 14px;border:1px solid var(--lime);color:var(--lime);font-size:9px;font-weight:800;letter-spacing:1.2px;white-space:nowrap;transition:.2s}
+.header-demo-cta:hover{background:var(--lime);color:#10110f}
+@media(max-width:760px){.header-demo-cta{margin-left:auto;padding:10px 11px;font-size:8px}.header-cta{margin-left:0}}
+@media(max-width:390px){.header-demo-cta{margin-left:auto;margin-right:10px}.header-cta{display:none}}
