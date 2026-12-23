@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
+import DemoParticipantPage from './DemoParticipantPage';
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, Camera, Menu, Play, Trophy, Users, X, Zap } from 'lucide-react';
 
 const seasons = [
@@ -17,6 +18,7 @@ const seasons = [
 function App() {
   const path = window.location.pathname.split('/').filter(Boolean).join('/');
   if (path === 'register') return <RegistrationPage />;
+  if (path === 'demo') return <DemoParticipantPage />;
   if (path === 'organizer') return <OrganizerPage />;
   if (path === 'sport') return <SportPage />;
   if (path === 'media') return <MediaPage />;
@@ -208,6 +210,7 @@ function HomePage() {
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
           <a href="/sport" onClick={() => setMenuOpen(false)}>SPORT</a><a href="/media" onClick={() => setMenuOpen(false)}>MEDIA</a><a href="/coffee" onClick={() => setMenuOpen(false)}>COFFEE</a><a href="/people" onClick={() => setMenuOpen(false)}>PEOPLE</a><a href="/partners" onClick={() => setMenuOpen(false)}>PARTNERS</a>
         </nav>
+        <a className="header-demo-cta" href="/demo">ДЕМО</a>
         <a className="header-cta" href="/register">ЛИЧНЫЙ КАБИНЕТ <ArrowUpRight size={15} /></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X /> : <Menu />}</button>
       </header>
